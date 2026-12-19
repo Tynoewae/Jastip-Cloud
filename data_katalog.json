@@ -1,0 +1,1844 @@
+{
+  "warung": [
+    {
+      "nama": "Warung Bu Nur",
+      "deskripsi": "Ayam Goreng, Bebek, Lele, Nila, Penyetan & Minuman",
+      "lokasi": "https://maps.app.goo.gl/dr1WjAYagJLN3wGL7",
+      "ikon": "🍗",
+      "linkMaps": "-7.742510, 110.418230",
+      "jamBuka": "13.00-22.00"
+    },
+    {
+      "nama": "Mie Ayam & Bakso Tejo",
+      "deskripsi": "Mie Ayam Bakso, Bakso Urat Komplit, Es Teh & Jeruk",
+      "lokasi": "Wedomartani, Sleman",
+      "ikon": "🍜",
+      "linkMaps": "-7.728488,110.419344",
+      "jamBuka": "10.00-21.00"
+    },
+    {
+      "nama": "Jasjut - Jasa Kejutan",
+      "deskripsi": "Buket Bunga, Buket Snack/Uang, Kado Ultah & Kartu Ucapan",
+      "lokasi": "Basecamp Wedomartani",
+      "ikon": "🎁",
+      "linkMaps": "-7.728562, 110.416312",
+      "jamBuka": "08.00-21.00"
+    }
+  ],
+  "menu": [
+    {
+      "nama": "Bebek",
+      "harga": 24000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🦆"
+    },
+    {
+      "nama": "Ayam Paha/Dada",
+      "harga": 15000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🍗",
+      "foto": "img/ayam.jpg"
+    },
+    {
+      "nama": "Lele",
+      "harga": 11000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🐟",
+      "foto": "img/lele.jpg"
+    },
+    {
+      "nama": "Nila",
+      "harga": 15000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🐠"
+    },
+    {
+      "nama": "Sayap",
+      "harga": 8500,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🍗",
+      "foto": "img/ayam.jpg"
+    },
+    {
+      "nama": "Paha Bawah",
+      "harga": 9500,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🍗",
+      "foto": "img/ayam.jpg"
+    },
+    {
+      "nama": "Kepala Ayam",
+      "harga": 7000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🐔"
+    },
+    {
+      "nama": "Ati Ampela",
+      "harga": 7000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🍢"
+    },
+    {
+      "nama": "Telor",
+      "harga": 6000,
+      "modal": 6000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lauk tanpa nasi",
+      "ikon": "🍳"
+    },
+    {
+      "nama": "Nugget",
+      "harga": 7000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lain-lain",
+      "ikon": "🧆"
+    },
+    {
+      "nama": "Tempe/Tahu Goreng",
+      "harga": 6000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lain-lain",
+      "ikon": "🟨"
+    },
+    {
+      "nama": "Tempe/Tahu Bakar",
+      "harga": 7000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lain-lain",
+      "ikon": "🟫"
+    },
+    {
+      "nama": "Nasi Putih",
+      "harga": 5000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lain-lain",
+      "ikon": "🍚",
+      "foto": "img/nasi.jpg"
+    },
+    {
+      "nama": "Extra Sambal",
+      "harga": 2500,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lain-lain",
+      "ikon": "🌶️"
+    },
+    {
+      "nama": "Terong Goreng",
+      "harga": 4000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lain-lain",
+      "ikon": "🍆"
+    },
+    {
+      "nama": "Terong Bakar",
+      "harga": 5000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lain-lain",
+      "ikon": "🍆"
+    },
+    {
+      "nama": "Kol Goreng",
+      "harga": 4000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Lain-lain",
+      "ikon": "🥬"
+    },
+    {
+      "nama": "Teh Es/Panas",
+      "harga": 4000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Minuman",
+      "ikon": "🧋",
+      "foto": "img/teh.jpg"
+    },
+    {
+      "nama": "Jeruk Es/Panas",
+      "harga": 5000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Minuman",
+      "ikon": "🍊"
+    },
+    {
+      "nama": "Good Day",
+      "harga": 5000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Minuman",
+      "ikon": "☕"
+    },
+    {
+      "nama": "Milo",
+      "harga": 6000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Minuman",
+      "ikon": "🍫"
+    },
+    {
+      "nama": "Susu Putih",
+      "harga": 5000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Minuman",
+      "ikon": "🥛"
+    },
+    {
+      "nama": "Susu Coklat",
+      "harga": 5000,
+      "warung": "Warung Bu Nur",
+      "kategori": "Minuman",
+      "ikon": "🥤"
+    },
+    {
+      "nama": "Mie Ayam Original",
+      "harga": 12000,
+      "warung": "Mie Ayam & Bakso Tejo",
+      "kategori": "Makanan",
+      "ikon": "🍜"
+    },
+    {
+      "nama": "Mie Ayam Bakso",
+      "harga": 14000,
+      "warung": "Mie Ayam & Bakso Tejo",
+      "kategori": "Makanan",
+      "ikon": "🍜"
+    },
+    {
+      "nama": "Bakso Urat Komplit",
+      "harga": 17000,
+      "warung": "Mie Ayam & Bakso Tejo",
+      "kategori": "Makanan",
+      "ikon": "🍲"
+    },
+    {
+      "nama": "Es Teh (Tejo)",
+      "harga": 4000,
+      "warung": "Mie Ayam & Bakso Tejo",
+      "kategori": "Minuman",
+      "ikon": "🧋",
+      "foto": "img/teh.jpg"
+    },
+    {
+      "nama": "Es jeruk",
+      "harga": 3000,
+      "warung": "Mie Ayam & Bakso Tejo",
+      "kategori": "Minuman",
+      "ikon": "🍛"
+    },
+    {
+      "nama": "Artificial Rokok",
+      "harga": 167000,
+      "modal": 167000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "rincian • Jasa 40.000 • Caspea 2.000 • Bunga mawar 10.000 • Rokok 110.000 • harga tergantung merk rokok • harga sewaktu-waktu berubah • menyesuaikan harga rokoknya.",
+      "foto": "img/jasjut/k1-001.jpg"
+    },
+    {
+      "nama": "Custom Rokok × Kopi",
+      "harga": 75000,
+      "modal": 75000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "3 slot tempat rokok • 10 pcs godday",
+      "foto": "img/jasjut/k1-002.jpg"
+    },
+    {
+      "nama": "Blue Hand Bouquet",
+      "harga": 125000,
+      "modal": 125000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "",
+      "foto": "img/jasjut/k1-003.jpg"
+    },
+    {
+      "nama": "Satin Engagement",
+      "harga": 215500,
+      "modal": 215500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "20kuntum bunga satin Glitter",
+      "foto": "img/jasjut/k1-003.jpg"
+    },
+    {
+      "nama": "Blue Engagement",
+      "harga": 100000,
+      "modal": 100000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "buket soka",
+      "foto": "img/jasjut/k1-005.jpg"
+    },
+    {
+      "nama": "Buket Lamaran B",
+      "harga": 170000,
+      "modal": 170000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- bisa request warna • - pemesanan min h-8 • coklat single valentine",
+      "foto": "img/jasjut/k1-006.jpg"
+    },
+    {
+      "nama": "100.000",
+      "harga": 280000,
+      "modal": 280000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "10pcs bunga • warna bunga & kertas bisa request • cocok untuk lamaran • COKLAT LOVE TOPPER • isian sq 10pcs 58gr • topper • balon love",
+      "foto": "img/jasjut/k1-009.jpg"
+    },
+    {
+      "nama": "32.000",
+      "harga": 125000,
+      "modal": 125000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "coklat SQ/diary milk • coklat beruang • topper valentine 130.000 • topper birthday 135.000",
+      "foto": "img/jasjut/k1-010.jpg"
+    },
+    {
+      "nama": "ROUND BUKET",
+      "harga": 135000,
+      "modal": 135000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "coklat Cadbury 3, tanpa coklat 95000",
+      "foto": "img/jasjut/k1-011.jpg"
+    },
+    {
+      "nama": "Gift Box Valentine",
+      "harga": 70000,
+      "modal": 70000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "LED 70.000 • TANPA LED 65.000 • - 1 coklat sq 22gr/diary milk • - 1 pcs Pocky • - 1 kuntum bunga mawar • - 1 kuntum bunga matahari • - 1 boneka",
+      "foto": "img/jasjut/k1-012.jpg"
+    },
+    {
+      "nama": "Mini Gift Jedai Valentine",
+      "harga": 17000,
+      "modal": 17000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "- 1 pcs jedai",
+      "foto": "img/jasjut/k1-013.jpg"
+    },
+    {
+      "nama": "Mini Gift Snack Valentine",
+      "harga": 12000,
+      "modal": 12000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "min order 3pcs - 5.000 • min order 1pcs - 7.000",
+      "foto": "img/jasjut/k1-014.jpg"
+    },
+    {
+      "nama": "Snack Candy",
+      "harga": 55000,
+      "modal": 55000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "55.000 TANPA LETTERING • 60.000 sticker LETTERING • - Pocky • - susu ultra • - kalpa • - hello panda • - jet z • - kriwil • - pilus • - Gery bischoc • - chocochips • - kriwil • jedai diary • 75.000 • - 3 pcs jedai Kamboja • - 5 pcs diary milk • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k1-017.jpg"
+    },
+    {
+      "nama": "Valday Bricks Sq",
+      "harga": 137000,
+      "modal": 137000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 2 pcs sq 55gr • - 1 pcs bricks • - 5 kuntum bunga • - caspea • - bisa request warna wrap • - teks maks 15 kata • PREMIUM CHOCO SERIES • 350.000 • - 10 pcs diary milk • - 10 pcs sq 55gr • - caspea • - bisa request warna wrap",
+      "foto": "img/jasjut/k1-018.jpg"
+    },
+    {
+      "nama": "Valday Mix Choki Stick",
+      "harga": 85000,
+      "modal": 85000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "- 2 pcs Choki stick • - 3 pcs goodtime kecil • - 2 pcs sq 22gr • - bunga kuncup",
+      "foto": "img/jasjut/k1-019.jpg"
+    },
+    {
+      "nama": "- Teks Maks 15 Kata",
+      "harga": 33000,
+      "modal": 33000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "diary milk • - 1 pcs diary milk • - caspea • - bunga kuncup • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k1-020.jpg"
+    },
+    {
+      "nama": "Sq Bricks",
+      "harga": 90000,
+      "modal": 90000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 1 pcs sq 55gr • - 1 pcs sq 22gr • - 1 bricks • - 1 topper valentine day • - 1 kuntum bunga • - bisa request warna wrap",
+      "foto": "img/jasjut/k1-021.jpg"
+    },
+    {
+      "nama": "CHOCO LOVE SERIES",
+      "harga": 98000,
+      "modal": 98000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 1 balon love • - bunga • - 4 pcs sq • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k1-022.jpg"
+    },
+    {
+      "nama": "VALDAY CHOCO MIX SERIES TOPPER",
+      "harga": 235000,
+      "modal": 235000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 1 pcs diary milk • - 4 pcs sq 55gr • - 5 pcs sq 22gr • - 1 tangkai bunga • - teks maks 15 kata • - bisa request warna wrap • - TOPPER bisa request sesuai stock • COKBUNGBON TOPPER • 162.500 • - 5 pcs sq 22gr • - 1 boneka • - 5 kuntum bunga • - 1 pcs topper • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k1-025.jpg"
+    },
+    {
+      "nama": "COKBUNG SERIES",
+      "harga": 137500,
+      "modal": 137500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 5 pcs sq • - 5 kuntum bunga • - bisa request warna wrap • - teks maks 15 kata • - order DP min 50% • CHOCO KALPA TOPPER • 68.000 • - sq 22gr 2 pcs • - 3 pcs kalpa • - 1 pcs topper bisa pilih sesuai tema • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k1-026.jpg"
+    },
+    {
+      "nama": "COKBUNG 55",
+      "harga": 136000,
+      "modal": 136000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 3 pcs sq 55gr • - 6 kuntum bunga • - teks maks 15 kata • - bisa request warna wrap",
+      "foto": "img/jasjut/k1-027.jpg"
+    },
+    {
+      "nama": "COKBUNGBON 22",
+      "harga": 152500,
+      "modal": 152500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 5 pcs sq 22gr • - 5 pcs bunga • -1 pcs boneka • - bisa request warna wrap • - teks maksimal 15 kata • - order DP min 50%",
+      "foto": "img/jasjut/k1-028.jpg"
+    },
+    {
+      "nama": "COKBUNGBON DAIRY22",
+      "harga": 152500,
+      "modal": 152500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 5 pcs diary milk • - 1 boneka • - 5 kuntum bunga • - bisa request warna wrap • - teks maksimal 15 kata • - order DP min 50%",
+      "foto": "img/jasjut/k1-029.jpg"
+    },
+    {
+      "nama": "COKBUNGA SAJA",
+      "harga": 180000,
+      "modal": 180000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- 10 pcs sq 22gr • - 4 pcs bunga • - bisa request warna wrap • - teks maks 15 kata • - order DP min 50%",
+      "foto": "img/jasjut/k1-030.jpg"
+    },
+    {
+      "nama": "SINGLE SQ 22",
+      "harga": 33000,
+      "modal": 33000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "1 sq 22gr • bunga kuncup kecil • caspea • bisa request warna wrap • teks maks 15 kata • shareit guru",
+      "foto": "img/jasjut/k1-031.jpg"
+    },
+    {
+      "nama": "Shareit Guru",
+      "harga": 55000,
+      "modal": 55000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "10pcs Snack shareit • teachers day",
+      "foto": "img/jasjut/k1-032.jpg"
+    },
+    {
+      "nama": "22.000",
+      "harga": 65000,
+      "modal": 65000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "5 pcs Snack shareit • 1 topper guru • size s",
+      "foto": "img/jasjut/k1-035.jpg"
+    },
+    {
+      "nama": "40.000",
+      "harga": 72000,
+      "modal": 72000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "BUKET SHAREIT BONEKA • size : +- 25 x 35 • isian : shareit6pcs + boneka",
+      "foto": "img/jasjut/k1-036.jpg"
+    },
+    {
+      "nama": "BUKET BONEKA BUNGA KUNCUPCIL",
+      "harga": 80000,
+      "modal": 80000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- bunga bisa request warna cream, pink, • ungu, biru • - kertas bisa request warna • 55 bumbu • 55.000",
+      "foto": "img/jasjut/k1-037.jpg"
+    },
+    {
+      "nama": "66 Bumbu",
+      "harga": 65000,
+      "modal": 65000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "bunga fresh • 550.000 • 50pcs bunga mawar fresh flower",
+      "foto": "img/jasjut/k1-038.jpg"
+    },
+    {
+      "nama": "Bucket Boneka",
+      "harga": 50600,
+      "modal": 50600,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "50.600(harga shopee) • boneka: bisa request putih/coklat • kertas: bisa request warna • buket mini • 12.000 • bunga edelweiss • warna random",
+      "foto": "img/jasjut/k1-041.jpg"
+    },
+    {
+      "nama": "Buket Bunga Kuncup",
+      "harga": 40000,
+      "modal": 40000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "kertas bisa request warna • bunga bisa request warna • mawar satin L • 8.500 • D: 8,5cm",
+      "foto": "img/jasjut/k1-042.jpg"
+    },
+    {
+      "nama": "Mawar Satin M",
+      "harga": 6500,
+      "modal": 6500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "D: 6.5cm • bunga 6 boneka • 100.000 • 1 boneka, 6pcs bunga mawar • boneka: bisa request warna putih/coklat. • toga/non toga • bunga: bisa request warna",
+      "foto": "img/jasjut/k1-045.jpg"
+    },
+    {
+      "nama": "Mawar Satin S",
+      "harga": 5000,
+      "modal": 5000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "D: 5,5cm • boneka bunga garbera • 68.000 • boneka, 3pcs bunga • boneka bisa req: coklat/putih • bunga: bisa request warna • kertas: bisa request",
+      "foto": "img/jasjut/k1-046.jpg"
+    },
+    {
+      "nama": "Kertas: Bisa Request Warna",
+      "harga": 48000,
+      "modal": 48000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "coklat hari guru • 48.000 - 57.000 • isi 1 topper l 1 coklat 48.000 • isi 1 TOPPER 2 coklat SQ 57.000 • TERSEDIA TOPPER • - COWOK WISUDA • - CEWEK WISUDA • - CEWEK HIJAB • - TOPPER LAINNYA BISA CHAT ADMIN",
+      "foto": "img/jasjut/k1-049.jpg"
+    },
+    {
+      "nama": "SPN 55",
+      "harga": 55000,
+      "modal": 55000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "Snack: random sesuai stock toko • bricks: bisa request cowok/cewek • warna: bisa request • SPN 70 • 75.000",
+      "foto": "img/jasjut/k1-051.jpg"
+    },
+    {
+      "nama": "Sibengbeng",
+      "harga": 50000,
+      "modal": 50000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "Sq besar 1 pcs • beng2 2000an 2 pcs • bunga 1 pcs • SPN 50 • 55.000",
+      "foto": "img/jasjut/k1-052.jpg"
+    },
+    {
+      "nama": "Snack: Random Sesuai Stock Toko",
+      "harga": 45000,
+      "modal": 45000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "warna: bisa request • SPN 40 • Snack: random sesuai stock toko • warna: bisa request • SPN 30 • 35.000 • Snack: sesuai stock toko",
+      "foto": "img/jasjut/k1-055.jpg"
+    },
+    {
+      "nama": "Snack: Random Sesuai Stock Toko",
+      "harga": 40000,
+      "modal": 40000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "warna: bisa request • SPN 35 • Snack: random sesuai stock toko • warna: bisa request • SPN 20 papan • 25.000 • Snack: sesuai stock toko",
+      "foto": "img/jasjut/k1-056.jpg"
+    },
+    {
+      "nama": "Warna: Bisa Request",
+      "harga": 20000,
+      "modal": 20000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "SPN 15 • 15.000 tanpa topper, 16.500 pakai topper • Snack: random sesuai stock toko • warna: bisa request • shareit premium • 31.000-61.800",
+      "foto": "img/jasjut/k1-059.jpg"
+    },
+    {
+      "nama": "Warna: Bisa Request",
+      "harga": 22500,
+      "modal": 22500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "shareit • 22.500-29.000 • untuk harga pasti bisa chat • wisuda migi² • 40.000",
+      "foto": "img/jasjut/k1-060.jpg"
+    },
+    {
+      "nama": "Isi 5pcs Beng² & Dilan 32.900 Blastoz,",
+      "harga": 34950,
+      "modal": 34950,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "kalpa, bar², nabati, better 34.950 • isi 10pcs beng² & dilan 50.200. blastoz, • kalpa, bar², nabati, better 48.300 • isi 15pcs beng² & dilan 63.500. blastoz, • kalpa, bar², nabati, better 61.800 • 110 bunga • 150.000 • - Snack random sesuai stock toko • -",
+      "foto": "img/jasjut/k1-063.jpg"
+    },
+    {
+      "nama": "Warna Bisa Req",
+      "harga": 125000,
+      "modal": 125000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "110 full snack",
+      "foto": "img/jasjut/k1-064.jpg"
+    },
+    {
+      "nama": "88 Bricks",
+      "harga": 100000,
+      "modal": 100000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "88 boneka • 108.000",
+      "foto": "img/jasjut/k1-065.jpg"
+    },
+    {
+      "nama": "88 Bunga",
+      "harga": 115000,
+      "modal": 115000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "88 boneka bunga • 133.000",
+      "foto": "img/jasjut/k1-066.jpg"
+    },
+    {
+      "nama": "77 Boneka",
+      "harga": 98000,
+      "modal": 98000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "77 full snack • 75.000",
+      "foto": "img/jasjut/k1-069.jpg"
+    },
+    {
+      "nama": "77 Bunga Boneka",
+      "harga": 123000,
+      "modal": 123000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "66 full snack • 70.000",
+      "foto": "img/jasjut/k1-070.jpg"
+    },
+    {
+      "nama": "55 Boneka",
+      "harga": 73000,
+      "modal": 73000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "buket snack 55+brick • 60.000 • size : medium • Snack : random sesuai stock • warna : bisa pilih katalog maks 2warna",
+      "foto": "img/jasjut/k1-073.jpg"
+    },
+    {
+      "nama": "55 Full Snack",
+      "harga": 55000,
+      "modal": 55000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "buket snack 88 • 85.000 • size : large • Snack : random sesuai stock • warna : bisa pilih katalog",
+      "foto": "img/jasjut/k1-074.jpg"
+    },
+    {
+      "nama": "Snack Foto",
+      "harga": 255000,
+      "modal": 255000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "Foto 15 pcs • buket 66 + bunga • 90.000 • - Snack random sesuai stock toko • - bunga bisa request • warna/menyesuaikan wrap • - wrap bisa request warna",
+      "foto": "img/jasjut/k1-077.jpg"
+    },
+    {
+      "nama": "Buket Snack Size M",
+      "harga": 55000,
+      "modal": 55000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "33 + jedai • 48.000 • - jedai bisa request warna putih, pink, • kuning • - Snack random sesuai stock toko • - kertas bisa request warna",
+      "foto": "img/jasjut/k1-078.jpg"
+    },
+    {
+      "nama": "33 Full Snack",
+      "harga": 40000,
+      "modal": 40000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Coklat & Snack",
+      "ikon": "🍫",
+      "deskripsi": "- Snack random sesuai stock toko • - kertas bisa request warna",
+      "foto": "img/jasjut/k1-081.jpg"
+    },
+    {
+      "nama": "Uang Bulan Sabit 20lbr",
+      "harga": 115000,
+      "modal": 115000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "115.000 - 150.000 • 20lembar uang 2000 asli = 150.000 • 20lembar uang mainan = 115.000 • include boneka wisuda, ornamen bunga • babybreath",
+      "foto": "img/jasjut/k1-082.jpg"
+    },
+    {
+      "nama": "Buket Uang Sabit",
+      "harga": 135000,
+      "modal": 135000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "135.000 - 185.000 • 10lembar uang 5.000an asli • 2coklat besar • 185.000 • 10lembar uang mainan • 2coklat besar • 135.000",
+      "foto": "img/jasjut/k1-083.jpg"
+    },
+    {
+      "nama": "Buket Bunga Satin Mix 1",
+      "harga": 115000,
+      "modal": 115000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "115.000(jasa saja) • 7kuntum bunga satin • 20 lembar tempat uang • jika pakai uang mainan per 10lbr 5000 • jika pakai uang asli chat admin",
+      "foto": "img/jasjut/k1-084.jpg"
+    },
+    {
+      "nama": "Buket Uang Garbera 2",
+      "harga": 340000,
+      "modal": 340000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "50 lembar uang asli • 25×2.000 • 25×5.000 • pakai uang mainan per10 lembar=> • 5.000",
+      "foto": "img/jasjut/k1-085.jpg"
+    },
+    {
+      "nama": "Buket Uang Garbera",
+      "harga": 680000,
+      "modal": 680000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "50 lembar uang asli • 10×20.000 • 15×5000 • 25×10.000 • uang mainan per10 lembar=> 5.000",
+      "foto": "img/jasjut/k1-086.jpg"
+    },
+    {
+      "nama": "Buket Uang B",
+      "harga": 256000,
+      "modal": 256000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "256.000 (diluar uang asli) • 20 lembar uang asli • pakai uang mainan per10 lembar=> • 5.000",
+      "foto": "img/jasjut/k1-087.jpg"
+    },
+    {
+      "nama": "Buket Uang Tanpa Bunga",
+      "harga": 180000,
+      "modal": 180000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "20lembar uang • pakai uang asli • pakai uang mainan per10 lembar=> 5000",
+      "foto": "img/jasjut/k1-088.jpg"
+    },
+    {
+      "nama": "Kuncup Mix",
+      "harga": 340000,
+      "modal": 340000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "- uang baru 200.000 (adm 10%) • - • custom big L • 95.000 • uang 5000an emisi baru • harga hanya jasa saja",
+      "foto": "img/jasjut/k1-091.jpg"
+    },
+    {
+      "nama": "50lbr",
+      "harga": 650000,
+      "modal": 650000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "Uang 500.000 • custom boneka uang • 88.000 • Boneka 18.000 • Bunga 10.000",
+      "foto": "img/jasjut/k1-092.jpg"
+    },
+    {
+      "nama": "Mix Big Size",
+      "harga": 336000,
+      "modal": 336000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "Bucket uang pecahan 5.000, 10.000 • (200.000)",
+      "foto": "img/jasjut/k1-093.jpg"
+    },
+    {
+      "nama": "BUKET UANG 50 LEMBAR",
+      "harga": 100000,
+      "modal": 100000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "100.000 jasa saja • - 50 slot uang • - bentuk bunga • - harga hanya jasa saja • - lipat Lily • jika mau menggunakan uang mainan • 5.000/10lembar",
+      "foto": "img/jasjut/k1-094.jpg"
+    },
+    {
+      "nama": "Buket Kupu-Kupu",
+      "harga": 115000,
+      "modal": 115000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "bunga: random (menyesuaikan warna • kertas) • kupu-kupu: hitam/putih • kertas: bisa request",
+      "foto": "img/jasjut/k1-095.jpg"
+    },
+    {
+      "nama": "Buket Tumbelina",
+      "harga": 140000,
+      "modal": 140000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "",
+      "foto": "img/jasjut/k1-096.jpg"
+    },
+    {
+      "nama": "Artificial Akrilik",
+      "harga": 84000,
+      "modal": 84000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "",
+      "foto": "img/jasjut/k1-097.jpg"
+    },
+    {
+      "nama": "MAWAR135 + SLOT UANG 5lembar",
+      "harga": 142000,
+      "modal": 142000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "",
+      "foto": "img/jasjut/k1-098.jpg"
+    },
+    {
+      "nama": "Single Garbera",
+      "harga": 18000,
+      "modal": 18000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "artificial pink • 85.000 • 3 pcs bunga mawar artificial • 3 pcs bunga pancawarna • caspea",
+      "foto": "img/jasjut/k1-101.jpg"
+    },
+    {
+      "nama": "Round Flower",
+      "harga": 85000,
+      "modal": 85000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "- 5 kuntum bunga • pinkish salju • 150.000",
+      "foto": "img/jasjut/k1-102.jpg"
+    },
+    {
+      "nama": "Mawar Mix",
+      "harga": 120000,
+      "modal": 120000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "mawar • 185.000 • bunga @10.000 • variasi & daun 10.000 • jasa 70.000",
+      "foto": "img/jasjut/k1-103.jpg"
+    },
+    {
+      "nama": "Mawar Salju",
+      "harga": 140000,
+      "modal": 140000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "garbera • 70.000 • 2pcs garbera, 3pcs mawar • bunga: bisa request warna • kertas: bisa request warna",
+      "foto": "img/jasjut/k1-104.jpg"
+    },
+    {
+      "nama": "Mawar 5",
+      "harga": 75000,
+      "modal": 75000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "bunga: bisa request warna • kertas: bisa request warna • buket kupu • 85.000 • bunga: isian random • warna kertas: bisa request",
+      "foto": "img/jasjut/k1-107.jpg"
+    },
+    {
+      "nama": "Bunga Kuncup Mini Gift",
+      "harga": 13000,
+      "modal": 13000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "buket bunga mawar 3 • 60.000 • 3pcs bunga mawar • bunga menyesuaikan • kertas bisa request warna",
+      "foto": "img/jasjut/k1-108.jpg"
+    },
+    {
+      "nama": "Bunga Mawar Single",
+      "harga": 30000,
+      "modal": 30000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "bunga: bisa request warna • kertas: bisa request warna • buket mawar sarang • 80.000",
+      "foto": "img/jasjut/k1-111.jpg"
+    },
+    {
+      "nama": "Buket Bunga Single",
+      "harga": 18000,
+      "modal": 18000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "18.000-20.000 • 1 bunga mawar 1 topper. • topper besar 15.000 • topper kecil 13.000 • topper: req cewek, cowok, jilbab/non • jilbab, besar, kecil • buket pom-pom • 70.000",
+      "foto": "img/jasjut/k1-112.jpg"
+    },
+    {
+      "nama": "6pcs Bunga Mawar",
+      "harga": 85000,
+      "modal": 85000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "bunga: bisa request warna • kertas: bisa request warna • monochrome • 6pcs bunga",
+      "foto": "img/jasjut/k1-115.jpg"
+    },
+    {
+      "nama": "1 Tangkai Bunga Pom-Pom",
+      "harga": 85000,
+      "modal": 85000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "bunga: bisa request warna • kertas: bisa request warna • bunga mawar satin • 7pcs • warna satin : maroon, pink muda, pink • fanta, biru muda, putih tulang • warna kertas: bisa request",
+      "foto": "img/jasjut/k1-116.jpg"
+    },
+    {
+      "nama": "Bunga Mawar Satin",
+      "harga": 130000,
+      "modal": 130000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "13pcs • warna satin : maroon, pink muda, pink • fanta, biru muda, putih tulang • warna kertas: bisa request",
+      "foto": "img/jasjut/k1-117.jpg"
+    },
+    {
+      "nama": "Pinky Satin",
+      "harga": 118500,
+      "modal": 118500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "",
+      "foto": "img/jasjut/k1-118.jpg"
+    },
+    {
+      "nama": "Mono Satin",
+      "harga": 108500,
+      "modal": 108500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "uang SPN 10",
+      "foto": "img/jasjut/k1-119.jpg"
+    },
+    {
+      "nama": "Satin Kriwil",
+      "harga": 260000,
+      "modal": 260000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "20 kuntum • selempang/non selempang • kosongan sebat",
+      "foto": "img/jasjut/k1-120.jpg"
+    },
+    {
+      "nama": "34.600",
+      "harga": 40000,
+      "modal": 40000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "kosongan 35 • kosongan 5 stick",
+      "foto": "img/jasjut/k1-123.jpg"
+    },
+    {
+      "nama": "65.000",
+      "harga": 48400,
+      "modal": 48400,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "kosongan 45 • isi 10 stick / 15 stick 56.700 / 20 stick • 60.800 • kosongan sebat 3-5 slot",
+      "foto": "img/jasjut/k1-124.jpg"
+    },
+    {
+      "nama": "40.000",
+      "harga": 31000,
+      "modal": 31000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "2 warna 31.000 • stick kosongan • 40.000 • Terms & Conditions (Optional)",
+      "foto": "img/jasjut/k1-127.jpg"
+    },
+    {
+      "nama": "Mahar Double Akrilik",
+      "harga": 175000,
+      "modal": 175000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "ukuran A5 25×35 include uang mainan, • free costum design, papan nama • menggunakan ivory exclude replika • emas",
+      "foto": "img/jasjut/k2-001.jpg"
+    },
+    {
+      "nama": "Landscape",
+      "harga": 150000,
+      "modal": 150000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "design bisa custom, free uang mainan, • A5 25 × 35",
+      "foto": "img/jasjut/k2-002.jpg"
+    },
+    {
+      "nama": "Natural Frame",
+      "harga": 175000,
+      "modal": 175000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "size : 25x35cm • fiber motif kayu",
+      "foto": "img/jasjut/k2-003.jpg"
+    },
+    {
+      "nama": "AKRILIK BOX FULLFRAME",
+      "harga": 375000,
+      "modal": 375000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "375.000 - 450.000 • size : 30 x 40 • include hiasan ornamen laser akrilik gold, • tetes air akrilik • 375.000 art paper • 450.000 full laser akrilik",
+      "foto": "img/jasjut/k2-004.jpg"
+    },
+    {
+      "nama": "FRAME MINIMALIS",
+      "harga": 150000,
+      "modal": 150000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "SIZE A4 +-25x35cm • JENIS FRAME : FIBER PUTIH POLOS • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-005.jpg"
+    },
+    {
+      "nama": "Tikaaji",
+      "harga": 340000,
+      "modal": 340000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Bunga & Boneka",
+      "ikon": "💐",
+      "deskripsi": "30x40cm • artpaper 330.000 • laser 425.000 • Lampu 2m 10.000",
+      "foto": "img/jasjut/k2-006.jpg"
+    },
+    {
+      "nama": "Brimob",
+      "harga": 650000,
+      "modal": 650000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "SIZE +-40x60cm • JENIS FRAME : FIBER UKIR • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-007.jpg"
+    },
+    {
+      "nama": "FIBER PUTIH UKIR EMAS",
+      "harga": 355000,
+      "modal": 355000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "355.000 - 455.000 • SIZE • +- 30 x 40cm 355.000 • +- 40 X 60cm 455.000 • JENIS FRAME : FIBER PUTIH UKIR • EMAS/silver • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-008.jpg"
+    },
+    {
+      "nama": "FRAME UKIR EMAS",
+      "harga": 380000,
+      "modal": 380000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "380.000- 480.000 • SIZE • +- 30 x 40cm 380.000 • +- 40 X 60cm 480.00/ • JENIS FRAME : FIBER UKIR EMAS • FULL LASER • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-009.jpg"
+    },
+    {
+      "nama": "KAYU PUTIH DOUBLE AKRILIK",
+      "harga": 355000,
+      "modal": 355000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "355.000 - 455.000 • SIZE • +- 30 x 40cm 355.000 (ART PAPER) • 455.000 (LASER) • JENIS FRAME : FIBER PUTIH UKIR • EMAS/silver • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-010.jpg"
+    },
+    {
+      "nama": "FIBER MINIMALIS HITAM",
+      "harga": 255000,
+      "modal": 255000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "SIZE • +- 25 x 30 cm 255.000 • JENIS FRAME : FIBER POLOS HITAM • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-011.jpg"
+    },
+    {
+      "nama": "SILOUET FIBER UKIR PUTIH",
+      "harga": 330000,
+      "modal": 330000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "330.000 - 400.000 • SIZE • +- 30 x 40cm 330.000 • +- 40 X 60cm 400.000 • JENIS FRAME : FIBER PUTIH UKIR • EMAS/silver • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-012.jpg"
+    },
+    {
+      "nama": "KIPAS FIBER MINIMALIS",
+      "harga": 355000,
+      "modal": 355000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "355.000 - 455.000 • SIZE • +- 30 x 40cm 350.000 • +- 40 X 60cm 450.000 • JENIS FRAME : FIBER PUTIH UKIR • EMAS/silver • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-013.jpg"
+    },
+    {
+      "nama": "A4 DOUBLE AKRILIK LASER",
+      "harga": 155000,
+      "modal": 155000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "155.000 - 255.000 • SIZE • +- 25 x 35cm 250.000 • +- 25 x 35cm 150.000 (art paper) • JENIS FRAME : KAYU NATURAL • DOUBLE AKRILIK • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-014.jpg"
+    },
+    {
+      "nama": "Emas LM",
+      "harga": 350000,
+      "modal": 350000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "free uang mainan • free design • bisa request warna dan tema • ukuran 30 x 40",
+      "foto": "img/jasjut/k2-015.jpg"
+    },
+    {
+      "nama": "PINK DOUBLE AKRILIK LASER LED",
+      "harga": 165000,
+      "modal": 165000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "165.000 - 265.000 • SIZE • +- 25 x 35cm 250.000 • +- 25 x 35cm 150.000 (art paper) • plus LED 10.00/ • JENIS FRAME : KAYU NATURAL • DOUBLE AKRILIK • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-016.jpg"
+    },
+    {
+      "nama": "WAYANG LED",
+      "harga": 480000,
+      "modal": 480000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "SIZE • +- 35 x 45cm 475.00/ • JENIS FRAME : KAYU NATURAL • CUSTOM LASER WAYANG • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-017.jpg"
+    },
+    {
+      "nama": "CLASSIC KAYU NATURAL",
+      "harga": 430000,
+      "modal": 430000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "SIZE • +- 30x40cm 425.000 • JENIS FRAME : KAYU NATURAL FULL • LASER • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-018.jpg"
+    },
+    {
+      "nama": "KAYU NATURAL SINGLE AKRILIK",
+      "harga": 150000,
+      "modal": 150000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "SIZE • +- 25 x 35cm 250.000 (laser) • +- 25 x 35cm 150.000 (art paper) • JENIS FRAME : KAYU NATURAL single • AKRILIK • harga sudah termasuk uang mainan dan • hiasan bunga • WARNA : BEBAR REQ WARNA • belum termasuk replika emas LM / • perhiasan",
+      "foto": "img/jasjut/k2-019.jpg"
+    },
+    {
+      "nama": "Frame Putih Polos",
+      "harga": 150000,
+      "modal": 150000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Buket Uang & Kosongan",
+      "ikon": "💸",
+      "deskripsi": "- free uang mainan • - free design • - bisa request tema & warna",
+      "foto": "img/jasjut/k2-020.jpg"
+    },
+    {
+      "nama": "Frame Hitam List Putih",
+      "harga": 175000,
+      "modal": 175000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "free uang mainan • free design • bisa request tema & warna • mahar double akrilik • 250.000 • free design, free uang mainan, papan • nama ukir",
+      "foto": "img/jasjut/k2-021.jpg"
+    },
+    {
+      "nama": "Mahar Hexagone",
+      "harga": 185000,
+      "modal": 185000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "bisa req ukuran, warna, & bentuk. free • design free uang mainan",
+      "foto": "img/jasjut/k2-022.jpg"
+    },
+    {
+      "nama": "Harga Sewaktu-Waktu Berubah",
+      "harga": 215500,
+      "modal": 215500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "menyesuaikan harga rokoknya. • satin engagement • 20kuntum bunga satin Glitter",
+      "foto": "img/jasjut/k3-004.jpg"
+    },
+    {
+      "nama": "Buket Soka",
+      "harga": 100000,
+      "modal": 100000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "10pcs bunga • warna bunga & kertas bisa request • cocok untuk lamaran • COKLAT LOVE TOPPER • 268.000",
+      "foto": "img/jasjut/k3-006.jpg"
+    },
+    {
+      "nama": "Coklat SQ/Diary Milk",
+      "harga": 125000,
+      "modal": 125000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "coklat beruang • topper valentine 130.000 • topper birthday 135.000",
+      "foto": "img/jasjut/k3-009.jpg"
+    },
+    {
+      "nama": "Isian Sq 10pcs 58gr",
+      "harga": 135000,
+      "modal": 135000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "topper • balon love • ROUND BUKET • coklat Cadbury 3, tanpa coklat 95000",
+      "foto": "img/jasjut/k3-010.jpg"
+    },
+    {
+      "nama": "Jedai Diary",
+      "harga": 75000,
+      "modal": 75000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- 3 pcs jedai Kamboja • - 5 pcs diary milk • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k3-016.jpg"
+    },
+    {
+      "nama": "PREMIUM CHOCO SERIES",
+      "harga": 350000,
+      "modal": 350000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- 10 pcs diary milk • - 10 pcs sq 55gr • - caspea • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k3-017.jpg"
+    },
+    {
+      "nama": "Diary Milk",
+      "harga": 33000,
+      "modal": 33000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- 1 pcs diary milk • - caspea • - bunga kuncup • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k3-019.jpg"
+    },
+    {
+      "nama": "COKBUNGBON TOPPER",
+      "harga": 162500,
+      "modal": 162500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- 5 pcs sq 22gr • - 1 boneka • - 5 kuntum bunga • - 1 pcs topper • - bisa request warna wrap • - teks maks 15 kata",
+      "foto": "img/jasjut/k3-024.jpg"
+    },
+    {
+      "nama": "CHOCO KALPA TOPPER",
+      "harga": 68000,
+      "modal": 68000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- sq 22gr 2 pcs • - 3 pcs kalpa • - 1 pcs topper bisa pilih sesuai tema • - bisa request warna wrap • - teks maks 15 kata • COKBUNGBON 22 • 152.500 • - 5 pcs sq 22gr • - 5 pcs bunga • -1 pcs boneka • - bisa request warna wrap • - teks maksimal 15 kata • - order DP min 50%",
+      "foto": "img/jasjut/k3-027.jpg"
+    },
+    {
+      "nama": "Coklat Hari Guru",
+      "harga": 48000,
+      "modal": 48000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "48.000 - 57.000 • isi 1 topper l 1 coklat 48.000 • isi 1 TOPPER 2 coklat SQ 57.000 • TERSEDIA TOPPER • - COWOK WISUDA • - CEWEK WISUDA • - CEWEK HIJAB • - TOPPER LAINNYA BISA CHAT ADMIN • shareit guru • 22.000 • 5 pcs Snack shareit • 1 topper guru",
+      "foto": "img/jasjut/k3-033.jpg"
+    },
+    {
+      "nama": "Size S",
+      "harga": 65000,
+      "modal": 65000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "BUKET BONEKA BUNGA KUNCUPCIL",
+      "foto": "img/jasjut/k3-035.jpg"
+    },
+    {
+      "nama": "BUKET SHAREIT BONEKA",
+      "harga": 68000,
+      "modal": 68000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "size : +- 25 x 35 • isian : shareit6pcs + boneka • 66 bumbu",
+      "foto": "img/jasjut/k3-036.jpg"
+    },
+    {
+      "nama": "80.000",
+      "harga": 55000,
+      "modal": 55000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- bunga bisa request warna cream, pink, • ungu, biru • - kertas bisa request warna • 55 bumbu • buket bunga kuncup • 40.000",
+      "foto": "img/jasjut/k3-039.jpg"
+    },
+    {
+      "nama": "65.000",
+      "harga": 550000,
+      "modal": 550000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "bunga fresh • 50pcs bunga mawar fresh flower • buket mini • 12.000",
+      "foto": "img/jasjut/k3-040.jpg"
+    },
+    {
+      "nama": "Kertas Bisa Request Warna",
+      "harga": 8500,
+      "modal": 8500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "bunga bisa request warna • mawar satin L • D: 8,5cm • mawar satin S • 5.000 • D: 5,5cm",
+      "foto": "img/jasjut/k3-043.jpg"
+    },
+    {
+      "nama": "Bunga Edelweiss",
+      "harga": 6500,
+      "modal": 6500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "warna random • mawar satin M • D: 6.5cm • bunga 6 boneka • 100.000 • 1 boneka, 6pcs bunga mawar • boneka: bisa request warna putih/coklat.",
+      "foto": "img/jasjut/k3-044.jpg"
+    },
+    {
+      "nama": "Boneka Bunga Garbera",
+      "harga": 68000,
+      "modal": 68000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "boneka, 3pcs bunga • boneka bisa req: coklat/putih • bunga: bisa request warna • kertas: bisa request",
+      "foto": "img/jasjut/k3-047.jpg"
+    },
+    {
+      "nama": "Toga/Non Toga",
+      "harga": 48000,
+      "modal": 48000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "bunga: bisa request warna • kertas: bisa request warna • bucket boneka • boneka: bisa request putih/coklat • kertas: bisa request warna",
+      "foto": "img/jasjut/k3-048.jpg"
+    },
+    {
+      "nama": "50.000",
+      "harga": 55000,
+      "modal": 55000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "Sq besar 1 pcs • beng2 2000an 2 pcs • bunga 1 pcs • SPN 50 • Snack: random sesuai stock toko • warna: bisa request • SPN 35",
+      "foto": "img/jasjut/k3-053.jpg"
+    },
+    {
+      "nama": "75.000",
+      "harga": 45000,
+      "modal": 45000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "Snack: random sesuai stock toko • warna: bisa request • SPN 40 • Snack: random sesuai stock toko • warna: bisa request • SPN 30",
+      "foto": "img/jasjut/k3-054.jpg"
+    },
+    {
+      "nama": "40.000",
+      "harga": 25000,
+      "modal": 25000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "Snack: random sesuai stock toko • warna: bisa request • SPN 20 papan • Snack: sesuai stock toko • warna: bisa request",
+      "foto": "img/jasjut/k3-057.jpg"
+    },
+    {
+      "nama": "35.000",
+      "harga": 20000,
+      "modal": 20000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "Snack: sesuai stock toko • warna: bisa request • SPN 15 • 15.000 tanpa topper, 16.500 pakai topper • Snack: random sesuai stock toko • warna: bisa request",
+      "foto": "img/jasjut/k3-058.jpg"
+    },
+    {
+      "nama": "Shareit",
+      "harga": 22500,
+      "modal": 22500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "22.500-29.000 • untuk harga pasti bisa chat • 110 full snack • 130.000",
+      "foto": "img/jasjut/k3-061.jpg"
+    },
+    {
+      "nama": "110 Bunga",
+      "harga": 155000,
+      "modal": 155000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- Snack random sesuai stock toko • - • 88 bricks • 95.000",
+      "foto": "img/jasjut/k3-062.jpg"
+    },
+    {
+      "nama": "88 Bunga",
+      "harga": 110000,
+      "modal": 110000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "88 boneka bunga • 128.000",
+      "foto": "img/jasjut/k3-063.jpg"
+    },
+    {
+      "nama": "88 Boneka",
+      "harga": 103000,
+      "modal": 103000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "77 boneka • 100.000",
+      "foto": "img/jasjut/k3-064.jpg"
+    },
+    {
+      "nama": "77 Bunga Boneka",
+      "harga": 125000,
+      "modal": 125000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "66 full snack • 60.000",
+      "foto": "img/jasjut/k3-067.jpg"
+    },
+    {
+      "nama": "77 Full Snack",
+      "harga": 75000,
+      "modal": 75000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "55 boneka • 73.000",
+      "foto": "img/jasjut/k3-068.jpg"
+    },
+    {
+      "nama": "Buket Snack 55+Brick",
+      "harga": 65000,
+      "modal": 65000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "size : medium • Snack : random sesuai stock • warna : bisa pilih katalog maks 2warna • Snack foto • 255.000 • Foto 15 pcs",
+      "foto": "img/jasjut/k3-072.jpg"
+    },
+    {
+      "nama": "Warna : Bisa Pilih Katalog",
+      "harga": 55000,
+      "modal": 55000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "buket snack size M • 33 + jedai • 46.000",
+      "foto": "img/jasjut/k3-075.jpg"
+    },
+    {
+      "nama": "Buket 66 + Bunga",
+      "harga": 85000,
+      "modal": 85000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- Snack random sesuai stock toko • - bunga bisa request • warna/menyesuaikan wrap • - wrap bisa request warna • 33 full snack • 38.000",
+      "foto": "img/jasjut/k3-076.jpg"
+    },
+    {
+      "nama": "- Jedai Bisa Request Warna Putih, Pink,",
+      "harga": 115000,
+      "modal": 115000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "kuning • - Snack random sesuai stock toko • - kertas bisa request warna • uang bulan sabit 20lbr • 115.000 - 150.000 • 20lembar uang 2000 asli = 150.000 • 20lembar uang mainan = 115.000 • include boneka wisuda, ornamen bunga • babybreath",
+      "foto": "img/jasjut/k3-079.jpg"
+    },
+    {
+      "nama": "- Snack Random Sesuai Stock Toko",
+      "harga": 135000,
+      "modal": 135000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- kertas bisa request warna • buket uang sabit • 135.000 - 185.000 • 10lembar uang 5.000an asli • 2coklat besar • 185.000 • 10lembar uang mainan • 2coklat besar • 135.000",
+      "foto": "img/jasjut/k3-080.jpg"
+    },
+    {
+      "nama": "Custom Big L",
+      "harga": 95000,
+      "modal": 95000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "uang 5000an emisi baru • harga hanya jasa saja • mix big size • 336.000 • Bucket uang pecahan 5.000, 10.000 • (200.000)",
+      "foto": "img/jasjut/k3-090.jpg"
+    },
+    {
+      "nama": "Artificial Pink",
+      "harga": 85000,
+      "modal": 85000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "3 pcs bunga mawar artificial • 3 pcs bunga pancawarna • caspea • mawar mix • 120.000",
+      "foto": "img/jasjut/k3-100.jpg"
+    },
+    {
+      "nama": "Mawar",
+      "harga": 185000,
+      "modal": 185000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "bunga @10.000 • variasi & daun 10.000 • jasa 70.000 • mawar 5 • 75.000 • bunga: bisa request warna",
+      "foto": "img/jasjut/k3-102.jpg"
+    },
+    {
+      "nama": "Bunga: Bisa Request Warna",
+      "harga": 13000,
+      "modal": 13000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "kertas: bisa request warna • bunga kuncup mini gift • buket bunga mawar 3 • 60.000 • 3pcs bunga mawar",
+      "foto": "img/jasjut/k3-105.jpg"
+    },
+    {
+      "nama": "Kertas: Bisa Request Warna",
+      "harga": 85000,
+      "modal": 85000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "buket kupu • bunga: isian random • warna kertas: bisa request • bunga mawar single • 30.000 • bunga: bisa request warna",
+      "foto": "img/jasjut/k3-106.jpg"
+    },
+    {
+      "nama": "Bunga Menyesuaikan",
+      "harga": 18000,
+      "modal": 18000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "kertas bisa request warna • buket bunga single • 18.000-20.000 • 1 bunga mawar 1 topper. • topper besar 15.000 • topper kecil 13.000 • topper: req cewek, cowok, jilbab/non • jilbab, besar, kecil • buket pom-pom",
+      "foto": "img/jasjut/k3-109.jpg"
+    },
+    {
+      "nama": "Kertas: Bisa Request Warna",
+      "harga": 80000,
+      "modal": 80000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "buket mawar sarang • 6pcs bunga mawar • bunga: bisa request warna • kertas: bisa request warna • monochrome",
+      "foto": "img/jasjut/k3-110.jpg"
+    },
+    {
+      "nama": "70.000",
+      "harga": 85000,
+      "modal": 85000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "1 tangkai bunga pom-pom • bunga: bisa request warna • kertas: bisa request warna • bunga mawar satin • 7pcs • warna satin : maroon, pink muda, pink • fanta, biru muda, putih tulang • warna kertas: bisa request",
+      "foto": "img/jasjut/k3-113.jpg"
+    },
+    {
+      "nama": "85.000",
+      "harga": 130000,
+      "modal": 130000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "6pcs bunga • bunga mawar satin • 13pcs • warna satin : maroon, pink muda, pink • fanta, biru muda, putih tulang • warna kertas: bisa request",
+      "foto": "img/jasjut/k3-114.jpg"
+    },
+    {
+      "nama": "Custom Skincare",
+      "harga": 105000,
+      "modal": 105000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "jasa + bunga kering saja • buket custom • 166.000 • BUCKET TOLAK ANGIN + SALONPAS • 185.150 - 15% • ISI : • 10pcs tolak angin • 5pcs salonpas isi (5x2)",
+      "foto": "img/jasjut/k3-120.jpg"
+    },
+    {
+      "nama": "Custom Foto",
+      "harga": 80000,
+      "modal": 80000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "75.000 (Jasa 50.000 / mawar 5kuntum • 25.000) • edelweis & foto bawa sendiri",
+      "foto": "img/jasjut/k3-121.jpg"
+    },
+    {
+      "nama": "Custom Yakult",
+      "harga": 125000,
+      "modal": 125000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "ori per 5pcs 12.500 • less sugar per 5pcs 13.500 • mangga per 5pcs 11.500 • di foto original 20pcs 120.000",
+      "foto": "img/jasjut/k3-122.jpg"
+    },
+    {
+      "nama": "Custom Size L Skincare",
+      "harga": 105000,
+      "modal": 105000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "maks 10 botol • hanya jasa saja • custom mukena • 70.000 • hanya jasa saja • pesan lebih dari 1 disc 5.000",
+      "foto": "img/jasjut/k3-125.jpg"
+    },
+    {
+      "nama": "Custom Skincare M",
+      "harga": 65000,
+      "modal": 65000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "4 bunga satin • isian=> customer • hanya jasa saja • custom ultra big size • 99.000 • ultra 125ml isi 14 • jasa 45.000 • bisa request warna susu • bisa request warna kertas • bisa request jumlah susu",
+      "foto": "img/jasjut/k3-126.jpg"
+    },
+    {
+      "nama": "Custom Size M",
+      "harga": 72500,
+      "modal": 72500,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "pocky isi 5 21gr • bisa request warna pocky • bisa request warna kertas • custom size M ultra • 70.000 • isi 6 pcs susu ultra 125ml",
+      "foto": "img/jasjut/k3-127.jpg"
+    },
+    {
+      "nama": "Custom Size L Promil",
+      "harga": 95000,
+      "modal": 95000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "harga hanya jasa & bunga saja • pinkyblue • 1.364.500 • jasa 65.000 + bunga 25.000 + permen",
+      "foto": "img/jasjut/k3-128.jpg"
+    },
+    {
+      "nama": "Bisa Request Warna Susu",
+      "harga": 80000,
+      "modal": 80000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "bisa request kertas • BUKET CUSTOM SKINCARE SNACK • size: medium to large • isian : bunga, skincare, Snack • HARGA BELUM TERMASUK • SKINCARE",
+      "foto": "img/jasjut/k3-131.jpg"
+    },
+    {
+      "nama": "30.500 + Coklat 34.000 + Rokok 132.000",
+      "harga": 1000000,
+      "modal": 1000000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "+ uang 1.000.000 + admin 70.000 + print • kartu 3.000 • TOTAL 1.359.500 • buket jedai • 65.000 • 3pcs jedai sakura • jedai: request warna(chat toko) • kertas: bisa request warna",
+      "foto": "img/jasjut/k3-132.jpg"
+    },
+    {
+      "nama": "Kosongan Sebat",
+      "harga": 56700,
+      "modal": 56700,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- • kosongan 45 • - • isi 10 stick / 15 stick 56.700 / 20 stick • 60.800",
+      "foto": "img/jasjut/k3-134.jpg"
+    },
+    {
+      "nama": "Kosongan 5 Stick",
+      "harga": 31000,
+      "modal": 31000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "- • 2 warna 31.000",
+      "foto": "img/jasjut/k3-137.jpg"
+    },
+    {
+      "nama": "PL Buket Kosongan Spunbond",
+      "harga": 20000,
+      "modal": 20000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "",
+      "foto": "img/jasjut/k3-138.jpg"
+    },
+    {
+      "nama": "PL Jasa Buket Uang",
+      "harga": 35000,
+      "modal": 35000,
+      "warung": "Jasjut - Jasa Kejutan",
+      "kategori": "Mahar Pernikahan",
+      "ikon": "💍",
+      "deskripsi": "",
+      "foto": "img/jasjut/k3-139.jpg"
+    }
+  ]
+}
