@@ -1,0 +1,107 @@
+[
+  {
+    "nama": "Indomaret",
+    "alamat": "Jalan Jodipati",
+    "jarak_base": 0.33,
+    "lat": -7.745112,
+    "lng": 110.419658
+  },
+  {
+    "nama": "Bakmi Jowo Mas Joyo",
+    "alamat": "Jalan Elang Jawa",
+    "jarak_base": 0.97,
+    "lat": -7.750124,
+    "lng": 110.422574
+  },
+  {
+    "nama": "Bakmi Jawa Wijaya",
+    "alamat": "Jl. Utara Stadion, Wedomartani",
+    "jarak_base": 0.65,
+    "lat": -7.73688,
+    "lng": 110.42058
+  },
+  {
+    "nama": "Warmindo Geulis",
+    "alamat": "Jl. Utara Stadion, Wedomartani",
+    "jarak_base": 0.62,
+    "lat": -7.73725,
+    "lng": 110.42068
+  },
+  {
+    "nama": "AAmart Wedomartani",
+    "alamat": "Jl. Utara Stadion, Wedomartani",
+    "jarak_base": 0.58,
+    "lat": -7.73768,
+    "lng": 110.42071
+  },
+  {
+    "nama": "Warung Gendhis",
+    "alamat": "Jl. Utara Stadion, Wedomartani",
+    "jarak_base": 0.52,
+    "lat": -7.73832,
+    "lng": 110.42076
+  },
+  {
+    "nama": "Bakmi Jawa Rahayu",
+    "alamat": "Wedomartani (0.43 km dari Basecamp)",
+    "jarak_base": 0.43,
+    "lat": -7.726438,
+    "lng": 110.418982
+  },
+  {
+    "nama": "KUPAT TAHU A  X MAGELANG MB YUNI",
+    "alamat": "Wedomartani (0.13 km dari Basecamp)",
+    "jarak_base": 0.13,
+    "lat": -7.728082,
+    "lng": 110.415417
+  },
+  {
+    "nama": "Momoyo Wedomartani",
+    "alamat": "Wedomartani (1.15 km dari Basecamp)",
+    "jarak_base": 1.15,
+    "lat": -7.73641,
+    "lng": 110.420753
+  },
+  {
+    "nama": "Bakso Mie Ayam Mas Eko",
+    "alamat": "Wedomartani (0.69 km dari Basecamp)",
+    "jarak_base": 0.69,
+    "lat": -7.73156,
+    "lng": 110.420879
+  },
+  {
+    "nama": "Waroeng Tengkleng Gadjah",
+    "alamat": "Wedomartani (1.4 km dari Basecamp)",
+    "jarak_base": 1.4,
+    "lat": -7.730027,
+    "lng": 110.40535
+  },
+  {
+    "nama": "Siomay Mirza",
+    "alamat": "Wedomartani (1.19 km dari Basecamp)",
+    "jarak_base": 1.19,
+    "lat": -7.730178,
+    "lng": 110.407081
+  },
+  {
+    "nama": "Ayam Bakar Mbak Dini",
+    "alamat": "Wedomartani (0.73 km dari Basecamp)",
+    "jarak_base": 0.73,
+    "lat": -7.727964,
+    "lng": 110.410594
+  },
+  {
+    "nama": "WARUNG SOP & SATE SAPI PAK BAYU",
+    "alamat": "Wedomartani (0.77 km dari Basecamp)",
+    "jarak_base": 0.77,
+    "lat": -7.728816,
+    "lng": 110.410264
+  },
+  {
+    "nama": "Warung Gudeg Susilo",
+    "alamat": "Wedomartani (1.29 km dari Basecamp)",
+    "jarak_base": 1.29,
+    "lat": -7.737582,
+    "lng": 110.420886
+  }
+]
