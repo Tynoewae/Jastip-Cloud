@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<script id="script-guard-admin-pin">
+(function() {
+  const origFetch = window.fetch;
+  window.fetch = function(resource, config = {}) {
+    config.headers = Object.assign({}, config.headers, { "x-admin-pin": "085643" });
+    return origFetch.call(this, resource, config);
+  };
+})();
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Katalog Jastip</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: sans-serif; background: #f4f6f8; margin: 0; padding: 15px 15px 70px 15px; color: #333; }
+    .header { background: #1565c0; color: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .header h2 { margin: 0; font-size: 18px; }
+    .btn-web { background: #fff; color: #1976d2; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; font-size: 12px; }
+    .stats { display: flex; gap: 10px; margin-bottom: 15px; }
+    .stat-box { flex: 1; background: #fff; padding: 12px; border-radius: 10px; text-align: center; border-bottom: 3px solid #1976d2; }
+    .stat-box b { font-size: 18px; color: #1976d2; display: block; }
+    .stat-box span { font-size: 11px; color: #666; }
+    .card { background: #fff; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .card h3 { margin: 0 0 10px 0; font-size: 15px; color: #1976d2; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+    label { font-size: 11px; font-weight: bold; color: #666; display: block; margin-top: 8px; }
+    input, select { width: 100%; padding: 9px; margin-top: 4px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; background: #fff; }
+    .row { display: flex; gap: 8px; }
+    .btn-simpan { width: 100%; background: #25D366; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-top: 12px; cursor: pointer; }
+    .btn-batal { width: 100%; background: #9e9e9e; color: white; border: none; padding: 9px; border-radius: 8px; font-weight: bold; font-size: 13px; margin-top: 6px; cursor: pointer; display: none; }
+    .btn-maps { flex: 1; text-align: center; background: #1976d2; color: white; text-decoration: none; padding: 9px 6px; border-radius: 8px; font-weight: bold; font-size: 11px; border: none; cursor: pointer; }
+    .btn-wa-maps { flex: 1; background: #00897b; color: white; padding: 9px 6px; border-radius: 8px; font-weight: bold; font-size: 11px; border: none; cursor: pointer; }
+    .item-list { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; gap: 8px; }
+    .thumb { width: 44px; height: 44px; border-radius: 8px; background: #fff3e0; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; overflow: hidden; border: 1px solid #ffe0b2; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .btn-del { background: #e53935; color: white; border: none; padding: 6px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .btn-edit { background: #fb8c00; color: white; border: none; padding: 6px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; margin-right: 3px; }
+    .btn-menu { background: #1976d2; color: white; border: none; padding: 6px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; margin-right: 3px; }
+    .badge-kat { display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; }
+    .badge-cuan { display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; }
+    .preview-cuan { font-size: 12px; color: #2e7d32; font-weight: bold; margin-top: 5px; background: #e8f5e9; padding: 6px 10px; border-radius: 6px; }
+  </style>
+  <script>
+    if (sessionStorage.getItem("admin_ok") !== "1") {
+      const p = prompt("Masukkan PIN Admin:");
+      if (p === "1234") sessionStorage.setItem("admin_ok", "1");
+      else { alert("Akses ditolak!"); window.location.href = "/"; }
+    }
+
+    async function muatDaftarPin() {
+      const wadah = document.getElementById('daftar-pin-peta');
+      if (!wadah) return;
+      try {
+        const res = await fetch('/warung_sekitar.json?t=' + Date.now());
+        const list = await res.json();
+        if (!list.length) {
+          wadah.innerHTML = '<small style="color:#888;">Belum ada pin tersimpan.</small>';
+          return;
+        }
+        wadah.innerHTML = '<div style="font-size:12px;font-weight:bold;color:#1b5e20;margin-bottom:6px;">📍 Daftar Pin Merah Aktif (' + list.length + '):</div>' +
+          list.map((w, i) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:6px;font-size:12px;">
+              <div>
+                <b>${w.nama}</b>
+                <div style="color:#64748b;font-size:11px;">${w.jarak_base || '-'} km • (${w.lat}, ${w.lng})</div>
+              </div>
+              <button type="button" onclick="hapusPinPeta(${i})" style="background:#ffebee;color:#c62828;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;cursor:pointer;">Hapus</button>
+            </div>`).join('');
+      } catch (e) {
+        wadah.innerHTML = '<small style="color:#c62828;">Gagal memuat daftar pin.</small>';
+      }
+    }
+
+    async function tarikMapsPin() {
+      try {
+        const res = await fetch('/api/ambil-lokasi-wa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+        const d = await res.json();
+        if (d.ok && d.linkAsli) {
+          document.getElementById('pin-url').value = d.linkAsli;
+          alert('✅ Link lokasi dari WA berhasil ditarik!');
+        } else {
+          alert('⚠️ ' + (d.pesan || 'Belum ada shareloc WA masuk.'));
+        }
+      } catch (e) { alert('⚠️ Gagal koneksi ke server.'); }
+    }
+
+    async function simpanPinPeta() {
+      const nama = document.getElementById('pin-nama').value.trim();
+      const urlMaps = document.getElementById('pin-url').value.trim();
+      if (!nama || !urlMaps) return alert('Isi Nama Warung dan tempel Link Google Maps dulu!');
+      try {
+        const res = await fetch('/api/tambah-pin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nama, urlMaps })
+        });
+        const d = await res.json();
+        if (d.ok) {
+          alert('✅ Pin merah "' + nama + '" (' + d.jarakBase + ' km) berhasil disimpan!');
+          document.getElementById('pin-nama').value = '';
+          document.getElementById('pin-url').value = '';
+          muatDaftarPin();
+        } else {
+          alert('⚠️ Gagal: ' + d.pesan);
+        }
+      } catch (e) { alert('⚠️ Gagal menyimpan pin ke server.'); }
+    }
+
+    async function hapusPinPeta(index) {
+      if (!confirm('Hapus pin merah ini dari peta?')) return;
+      await fetch('/api/hapus-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ index })
+      });
+      muatDaftarPin();
+    }
+
+    muatDaftarPin();
+  </script>
+  <script src="/tesseract/tesseract.min.js"></script>
+</head>
+<body>
+<div id="box-admin-order-jasjut" style="background:#fff8fa;border:2px solid #f48fb1;border-radius:12px;padding:12px;margin:12px 0;">
+    <b style="color:#ad1457;font-size:14px;">🎁 Daftar Orderan Jasjut Masuk</b>
+    <div id="list-admin-order-jasjut" style="margin-top:8px;font-size:12px;color:#666;">Memuat orderan...</div>
+  </div>
+  <script>
+  async function muatOrderJasjutAdmin() {
+    const el = document.getElementById("list-admin-order-jasjut");
+    if (!el) return;
+    try {
+      const r = await fetch("/api/orderan-jasjut-masuk?t=" + Date.now());
+      const j = await r.json();
+      const list = (j && j.data) ? j.data : [];
+      if (!list.length) { el.innerHTML = "<i>Belum ada orderan Jasjut aktif.</i>"; return; }
+      el.innerHTML = list.map(d => {
+        const st = d.status || "Menunggu";
+        const src = d.foto ? (d.foto.startsWith("/") ? d.foto : "/" + d.foto) : "";
+        const img = src ? "<img src=\"" + src + "\" style=\"width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid #f8bbd0;flex-shrink:0;\">" : "<div style=\"width:56px;height:56px;border-radius:8px;background:#fce4ec;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;\">🎁</div>";
+        return "<div style=\"background:#fff;border:1px solid #f8bbd0;border-radius:10px;padding:10px;margin-bottom:8px;\">" +
+          "<div style=\"display:flex;gap:10px;align-items:center;\">" + img +
+            "<div style=\"flex:1;\"><b style=\"color:#d81b60;\">" + d.kode + " (" + d.waktu + ")</b> <span style=\"background:#fff3e0;color:#e65100;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:bold;\">Status: " + st + "</span><br><b>" + d.nama + "</b> • WA: " + (d.wa||"-") + "<br><span style=\"white-space:pre-line;\">" + d.rincian + "</span><br><small>💌 Ucapan: " + (d.ucapan||"-") + " | ⏰ " + (d.jadwal||"-") + "</small><br><b style=\"color:#2e7d32;\">Total: " + d.total + "</b></div>" +
+          "</div>" +
+          "<div style=\"display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed #f8bbd0;\">" +
+            "<button type=\"button\" onclick=\"ubahStatusJJ(" + d.id + ",'Proses')\" style=\"flex:1;background:" + (st==="Proses"?"#ef6c00":"#fff3e0") + ";color:" + (st==="Proses"?"#fff":"#e65100") + ";border:1px solid #ffb74d;border-radius:7px;padding:6px;font-weight:bold;font-size:11.5px;cursor:pointer;\">⏳ Proses</button>" +
+            "<button type=\"button\" onclick=\"ubahStatusJJ(" + d.id + ",'Sedang Dikirim')\" style=\"flex:1;background:" + (st==="Sedang Dikirim"?"#1565c0":"#e3f2fd") + ";color:" + (st==="Sedang Dikirim"?"#fff":"#1565c0") + ";border:1px solid #90caf9;border-radius:7px;padding:6px;font-weight:bold;font-size:11.5px;cursor:pointer;\">🛵 Sedang Dikirim</button>" +
+            "<button type=\"button\" onclick=\"ubahStatusJJ(" + d.id + ",'Selesai')\" style=\"flex:1;background:#2e7d32;color:#fff;border:none;border-radius:7px;padding:6px;font-weight:bold;font-size:11.5px;cursor:pointer;\">✅ Selesai</button>" +
+          "</div></div>";
+      }).join("");
+    } catch (e) {}
+  }
+  async function ubahStatusJJ(id, status) {
+    if (status === "Selesai" && !confirm("Tandai orderan ini SELESAI? (Notifikasi WA terkirim & kartu akan ditutup)")) return;
+    const r = await fetch("/api/orderan-jasjut-masuk/status", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) });
+    const d = await r.json();
+    if (d.ok) { alert("✅ Status diubah ke: " + status + " (WA & Sheet ter-update)"); muatOrderJasjutAdmin(); }
+  }
+  document.addEventListener("DOMContentLoaded", function() { muatOrderJasjutAdmin(); setInterval(muatOrderJasjutAdmin, 5000); });
+  </script>
+  <div class="header"><h2>⚙️ Admin Jastip Kuliner</h2><a href="/" class="btn-web">Lihat Web ❯</a></div>
+  <div class="stats">
+    <div class="stat-box"><b id="stat-warung">0</b><span>Warung Mitra</span></div>
+    <div class="stat-box"><b id="stat-menu">0</b><span>Total Menu</span></div>
+  </div>
+  <div class="card" id="box-saklar-kurir" style="border-left:5px solid #25D366;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;">
+    <div>
+      <div style="font-size:12px;color:#666;font-weight:bold;">STATUS LAYANAN JASTIP</div>
+      <div id="teks-status-saklar" style="font-size:15px;font-weight:bold;color:#1b5e20;margin-top:2px;">🟢 READY (Terima Order)</div>
+      <small style="color:#888;font-size:11px;">Atau ketik <b>sibuk</b> / <b>ready</b> di WA Bot</small>
+    </div>
+    <button type="button" id="btn-toggle-saklar" onclick="toggleSaklarKurirAdmin()" style="background:#e53935;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer;flex-shrink:0;">
+      🔴 Set Sibuk
+    </button>
+  </div>
+
+  <div class="card" id="form-warung-box">
+    <h3><span id="judul-form-w">🏪 Tambah Warung Baru</span></h3>
+    <input type="hidden" id="w-edit-idx" value="-1">
+    <div class="row">
+      <div style="width:70px;"><label>Ikon</label><input type="text" id="w-ikon" style="text-align:center;" value="🍽️"></div>
+      <div style="flex:1;"><label>Nama Warung</label><input type="text" id="w-nama" placeholder="Cth: Sate Pak Budi"></div>
+    </div>
+    <label>Deskripsi / Menu Andalan</label><input type="text" id="w-desk" placeholder="Cth: Sate Ayam, Tongseng">
+    <label>Alamat Warung</label><input type="text" id="w-lok" value="Wedomartani, Sleman">
+    <label>Jam Buka / Operasional</label><input type="text" id="w-jam" placeholder="Cth: 08:00 - 21:00 atau 24 Jam">
+    <label>Titik Lokasi Warung</label>
+    <div class="row" style="margin-top:4px;">
+      <a href="geo:-7.728562,110.416312?q=-7.728562,110.416312" class="btn-maps">🗺️ 1. Buka Maps</a>
+      <button type="button" class="btn-wa-maps" onclick="tarikMapsWarung()">🔄 2. Tarik dari WA</button>
+    </div>
+    <input type="text" id="w-maps" placeholder="Link Google Maps Warung">
+    <button class="btn-simpan" onclick="simpanWarung()">💾 Simpan Warung</button>
+    <button class="btn-batal" id="btn-batal-w" onclick="resetFormWarung()">❌ Batal Edit</button>
+  </div>
+
+  <div class="card" id="form-menu-box">
+    <h3><span id="judul-form-m">🍲 Tambah Menu Baru</span></h3>
+    <input type="hidden" id="m-edit-idx" value="-1">
+    <div class="row">
+      <div style="flex:1;"><label>Pilih Warung</label><select id="m-warung" onchange="isiDropdownKategoriForm()"></select></div>
+      <div style="width:130px;"><label>Kategori</label>
+        <select id="m-kategori"></select>
+      </div>
+    </div>
+    <div class="row">
+      <div style="width:70px;"><label>Ikon</label><input type="text" id="m-ikon" style="text-align:center;" value="🍛"></div>
+      <div style="flex:1;"><label>Nama Menu</label><input type="text" id="m-nama" placeholder="Cth: Ayam Bakar Dada"></div>
+    </div>
+    <div class="row">
+      <div style="flex:1;"><label>Harga Modal (Rp)</label><input type="number" id="m-modal" placeholder="13000" oninput="hitungPreviewCuan()"></div>
+      <div style="flex:1;"><label>Harga Jual (Rp)</label><input type="number" id="m-harga" placeholder="15000" oninput="hitungPreviewCuan()"></div>
+    </div>
+    <div class="preview-cuan" id="preview-cuan">💰 Estimasi Cuan Menu: Rp 0 / porsi</div>
+    <label>Foto Menu (Upload Galeri atau Path)</label>
+    <input type="file" id="m-file-foto" accept="image/*" onchange="uploadFotoMenu(this)">
+    <input type="text" id="m-foto" placeholder="Path foto otomatis terisi (cth: img/ayam.jpg)">
+    <div id="preview-foto-box" style="margin-top:6px;display:none;"><img id="preview-foto-img" src="" style="width:70px;height:70px;object-fit:cover;border-radius:8px;"></div>
+    <button class="btn-simpan" onclick="simpanMenu()">💾 Simpan Menu</button>
+    <button class="btn-batal" id="btn-batal-m" onclick="resetFormMenu()">❌ Batal Edit</button>
+  </div>
+
+  <div class="card" id="form-pin-box" style="border:1.5px solid #25D366;">
+    <h3>📌 Kelola Pin Merah Peta (Warung Sekitar)</h3>
+    <small style="color:#555;display:block;margin-bottom:8px;">Tambahkan titik warung sekitar agar muncul sebagai pin merah di peta pembeli.</small>
+    <label>Nama Warung / Toko</label>
+    <input type="text" id="pin-nama" placeholder="Cth: Bakmi Jawa Wijaya / Soto Pak Budi">
+    <label>Titik Lokasi dari Google Maps</label>
+    <div class="row" style="margin-top:4px;">
+      <a href="geo:-7.728562,110.416312?q=-7.728562,110.416312" class="btn-maps">🗺️ 1. Buka Maps</a>
+      <button type="button" class="btn-wa-maps" onclick="tarikMapsPin()">🔄 2. Tarik dari WA</button>
+    </div>
+    <input type="text" id="pin-url" placeholder="Tempel link Share Google Maps atau koordinat di sini...">
+    <button class="btn-simpan" onclick="simpanPinPeta()">📌 Simpan ke Pin Peta</button>
+    <div style="margin-top:12px;padding:10px;background:#f1f8e9;border:1px dashed #689f38;border-radius:8px;">
+      <div style="font-size:12px;font-weight:bold;color:#33691e;margin-bottom:6px;">📸 Scan Banyak Screenshot Maps Sekaligus (OCR):</div>
+      <input type="file" id="ocr-ss-files" accept="image/*" multiple style="display:none;" onchange="prosesBatchOCR(this.files)">
+      <button type="button" onclick="document.getElementById('ocr-ss-files').click()" style="width:100%;background:#558b2f;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;">
+        🖼️ Pilih Banyak Foto Screenshot Maps
+      </button>
+      <div id="ocr-status" style="font-size:11px;color:#555;margin-top:5px;">*Pilih 1 atau banyak foto SS Google Maps yang menampilkan angka koordinat (-7.7..., 110.4...).</div>
+      <div id="ocr-hasil-list" style="margin-top:8px;"></div>
+      <button type="button" id="btn-simpan-batch-ocr" onclick="simpanSemuaBatchOCR()" style="display:none;width:100%;background:#e65100;color:#fff;border:none;padding:11px;border-radius:8px;font-weight:bold;font-size:13px;margin-top:8px;cursor:pointer;">
+        💾 Simpan Semua Pin Hasil Scan
+      </button>
+    </div>
+    <div id="daftar-pin-peta" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card"><h3>📋 Daftar Warung Aktif</h3><div id="daftar-w"></div></div>
+  <div class="card">
+    <h3>📋 Daftar Menu Aktif</h3>
+    <select id="filter-warung" onchange="onGantiFilterWarung()" style="margin-bottom:6px;background:#e3f2fd;font-weight:bold;"></select>
+    <div id="box-atur-kat" style="display:none;background:#fff8e1;border:1px dashed #ffb300;padding:10px;border-radius:8px;margin-bottom:8px;">
+      <div style="font-size:12px;font-weight:bold;color:#e65100;margin-bottom:6px;">🏷️ Atur Nama Kategori (<span id="lbl-kat-warung"></span>):</div>
+      <div id="list-chip-kat" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+      <div class="row">
+        <input type="text" id="input-kat-baru" placeholder="Nama kategori baru (cth: Lauk Tanpa Nasi)" style="margin-top:0;font-size:12px;padding:7px;">
+        <button type="button" onclick="tambahKategoriWarung()" style="background:#fb8c00;color:white;border:none;padding:0 12px;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer;">+ Tambah</button>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:8px;">
+      <select id="filter-kategori" onchange="renderSemua()" style="width:135px;margin-top:0;background:#fff3e0;font-weight:bold;">
+        <option value="SEMUA">📂 Semua Kat</option>
+        <option value="Paket">🍱 Paket</option>
+        <option value="Makanan">🍛 Makanan</option>
+        <option value="Minuman">🥤 Minuman</option>
+        <option value="Lain-lain">🍢 Lain-lain</option>
+      </select>
+      <input type="text" id="cari-menu" placeholder="🔍 Cari menu..." oninput="renderSemua()" style="flex:1;margin-top:0;">
+    </div>
+    <div id="daftar-m"></div>
+  </div>
+  <script>
+    let db = { warung: [], menu: [] };
+    
+    function getKategoriWarung(namaW) {
+      const w = db.warung.find(x => x.nama === namaW);
+      let list = (w && w.kategori && w.kategori.length > 0) ? [...w.kategori] : ["Paket", "Makanan", "Minuman", "Lain-lain"];
+      db.menu.filter(m => m.warung === namaW).forEach(m => {
+        const k = m.kategori || "Makanan";
+        if (!list.includes(k)) list.push(k);
+      });
+      return list;
+    }
+    function isiDropdownKategoriForm() {
+      const wNama = document.getElementById('m-warung').value;
+      const selKat = document.getElementById('m-kategori');
+      const cur = selKat.value;
+      const list = getKategoriWarung(wNama);
+      selKat.innerHTML = list.map(k => `<option value="${k}">${k}</option>`).join('');
+      if (cur && list.includes(cur)) selKat.value = cur;
+    }
+    function onGantiFilterWarung() {
+      const fW = document.getElementById('filter-warung').value;
+      const fKat = document.getElementById('filter-kategori');
+      const boxAtur = document.getElementById('box-atur-kat');
+      if (fW === 'SEMUA') {
+        boxAtur.style.display = 'none';
+        let allKat = new Set(["Paket", "Makanan", "Minuman", "Lain-lain"]);
+        db.warung.forEach(w => (w.kategori || []).forEach(k => allKat.add(k)));
+        db.menu.forEach(m => allKat.add(m.kategori || "Makanan"));
+        fKat.innerHTML = '<option value="SEMUA">📂 Semua Kat</option>' + [...allKat].map(k => `<option value="${k}">${k}</option>`).join('');
+      } else {
+        boxAtur.style.display = 'block';
+        document.getElementById('lbl-kat-warung').innerText = fW;
+        document.getElementById('m-warung').value = fW;
+        isiDropdownKategoriForm();
+        const list = getKategoriWarung(fW);
+        fKat.innerHTML = '<option value="SEMUA">📂 Semua Kat</option>' + list.map(k => `<option value="${k}">${k}</option>`).join('');
+        renderChipKategori(fW, list);
+      }
+      renderSemua();
+    }
+    function renderChipKategori(namaW, list) {
+      const wadah = document.getElementById('list-chip-kat');
+      wadah.innerHTML = list.map((k, i) => `
+        <span style="background:#fff;border:1px solid #ffb300;padding:4px 8px;border-radius:15px;font-size:11px;display:inline-flex;align-items:center;gap:5px;">
+          <b>${k}</b>
+          <span onclick="renameKategoriWarung('${namaW.replace(/'/g,"\\'")}', '${k.replace(/'/g,"\\'")}')" style="cursor:pointer;color:#1976d2;" title="Ubah Nama">✏️</span>
+          <span onclick="hapusKategoriWarung('${namaW.replace(/'/g,"\\'")}', '${k.replace(/'/g,"\\'")}')" style="cursor:pointer;color:#e53935;" title="Hapus">✖</span>
+        </span>`).join('');
+    }
+    async function tambahKategoriWarung() {
+      const namaW = document.getElementById('filter-warung').value;
+      const inp = document.getElementById('input-kat-baru');
+      const baru = inp.value.trim();
+      if (!baru || namaW === 'SEMUA') return;
+      const w = db.warung.find(x => x.nama === namaW);
+      if (!w.kategori) w.kategori = getKategoriWarung(namaW);
+      if (!w.kategori.includes(baru)) w.kategori.push(baru);
+      inp.value = '';
+      await simpanKeServer();
+      onGantiFilterWarung();
+    }
+    async function renameKategoriWarung(namaW, katLama) {
+      const katBaru = prompt(`Ubah nama kategori "${katLama}" menjadi:`, katLama);
+      if (!katBaru || !katBaru.trim() || katBaru.trim() === katLama) return;
+      const namaFix = katBaru.trim();
+      const w = db.warung.find(x => x.nama === namaW);
+      if (!w.kategori) w.kategori = getKategoriWarung(namaW);
+      w.kategori = w.kategori.map(k => k === katLama ? namaFix : k);
+      db.menu.forEach(m => { if (m.warung === namaW && (m.kategori || 'Makanan') === katLama) m.kategori = namaFix; });
+      await simpanKeServer();
+      onGantiFilterWarung();
+    }
+    async function hapusKategoriWarung(namaW, katHapus) {
+      if (!confirm(`Hapus kategori "${katHapus}"? Menu di dalamnya akan dipindah ke kategori pertama.`)) return;
+      const w = db.warung.find(x => x.nama === namaW);
+      if (!w.kategori) w.kategori = getKategoriWarung(namaW);
+      w.kategori = w.kategori.filter(k => k !== katHapus);
+      const fallback = w.kategori[0] || 'Makanan';
+      db.menu.forEach(m => { if (m.warung === namaW && m.kategori === katHapus) m.kategori = fallback; });
+      await simpanKeServer();
+      onGantiFilterWarung();
+    }
+
+    async function muatData() {
+      const res = await fetch('/api/katalog');
+      db = await res.json();
+      document.getElementById('stat-warung').innerText = db.warung.length;
+      document.getElementById('stat-menu').innerText = db.menu.length;
+      isiDropdownWarung(); isiDropdownKategoriForm(); onGantiFilterWarung();
+    }
+    async function simpanKeServer() {
+      await fetch('/api/katalog/simpan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(db) });
+      async function muatDaftarPin() {
+      const wadah = document.getElementById('daftar-pin-peta');
+      if (!wadah) return;
+      try {
+        const res = await fetch('/warung_sekitar.json?t=' + Date.now());
+        const list = await res.json();
+        if (!list.length) { wadah.innerHTML = '<small style="color:#888;">Belum ada pin tersimpan.</small>'; return; }
+        wadah.innerHTML = '<b style="font-size:12px;color:#333;">Daftar Pin Merah Aktif (' + list.length + '):</b>' + list.map((w, i) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #eee;font-size:12px;">
+            <div><b>${w.nama}</b><br><span style="color:#666;font-size:11px;">${w.jarak_base || '-'} km (${w.lat}, ${w.lng})</span></div>
+            <button type="button" onclick="hapusPinPeta(${i})" style="background:#ffebee;color:#c62828;border:none;padding:4px 8px;border-radius:6px;font-weight:bold;cursor:pointer;">Hapus</button>
+          </div>`).join('');
+      } catch (e) {}
+    }
+
+    async function simpanPinPeta() {
+      const nama = document.getElementById('pin-nama').value.trim();
+      const urlMaps = document.getElementById('pin-url').value.trim();
+      if (!nama || !urlMaps) return alert('Isi Nama Warung dan tempel Link Google Maps dulu!');
+      const res = await fetch('/api/tambah-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nama, urlMaps })
+      });
+      const d = await res.json();
+      if (d.ok) {
+        alert('✅ Pin merah "' + nama + '" (' + d.jarakBase + ' km) berhasil disimpan!');
+        document.getElementById('pin-nama').value = '';
+        document.getElementById('pin-url').value = '';
+        muatDaftarPin();
+      } else {
+        alert('⚠️ Gagal: ' + d.pesan);
+      }
+    }
+
+    async function hapusPinPeta(index) {
+      if (!confirm('Hapus pin merah ini dari peta?')) return;
+      await fetch('/api/hapus-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ index })
+      });
+      muatDaftarPin();
+    }
+
+    muatData();
+    muatDaftarPin();
+    }
+    function hitungPreviewCuan() {
+      const modal = parseInt(document.getElementById('m-modal').value, 10) || 0;
+      const jual = parseInt(document.getElementById('m-harga').value, 10) || 0;
+      const cuan = jual - modal;
+      const box = document.getElementById('preview-cuan');
+      box.style.background = cuan < 0 ? '#ffebee' : '#e8f5e9';
+      box.style.color = cuan < 0 ? '#c62828' : '#2e7d32';
+      box.innerText = (cuan < 0 ? '⚠️ Rugi: Rp ' : '💰 Estimasi Cuan Menu: Rp ') + cuan.toLocaleString('id-ID') + ' / porsi';
+    }
+    async function uploadFotoMenu(input) {
+      const file = input.files[0]; if (!file) return;
+      const namaMenu = document.getElementById('m-nama').value.trim() || 'menu';
+      const inpFoto = document.getElementById('m-foto'); inpFoto.value = '⏳ Mengupload...';
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const res = await fetch('/api/upload-foto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ namaFile: namaMenu, dataBase64: e.target.result }) });
+          const data = await res.json();
+          if (data.ok) {
+            inpFoto.value = data.path;
+            document.getElementById('preview-foto-img').src = '/' + data.path;
+            document.getElementById('preview-foto-box').style.display = 'block';
+          } else { inpFoto.value = ''; alert('Gagal: ' + data.pesan); }
+        } catch (err) { inpFoto.value = ''; alert('Error upload'); }
+      };
+      reader.readAsDataURL(file);
+    }
+    async function tarikMapsWarung() {
+      const inp = document.getElementById('w-maps'); inp.value = '⏳ Menarik...';
+      try {
+        const res = await fetch('/api/ambil-lokasi-wa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ waPembeli: '' }) });
+        const data = await res.json();
+        if (data.ok) { inp.value = data.linkAsli; alert('✅ Berhasil ditarik!'); }
+        else { inp.value = ''; alert('⚠️ ' + data.pesan); }
+      } catch (e) { inp.value = ''; alert('Gagal'); }
+    }
+    function isiDropdownWarung() {
+      const sel1 = document.getElementById('m-warung'), sel2 = document.getElementById('filter-warung'), valSblm = sel2.value;
+      sel1.innerHTML = ''; sel2.innerHTML = '<option value="SEMUA">-- Semua Warung --</option>';
+      db.warung.forEach(w => {
+        sel1.innerHTML += `<option value="${w.nama}">${w.ikon} ${w.nama}</option>`;
+        sel2.innerHTML += `<option value="${w.nama}">${w.ikon} ${w.nama}</option>`;
+      });
+      if (valSblm) sel2.value = valSblm;
+    }
+    function kelolaMenuWarung(namaW) {
+      document.getElementById('m-warung').value = namaW;
+      document.getElementById('filter-warung').value = namaW;
+      onGantiFilterWarung();
+      document.getElementById('daftar-m').scrollIntoView({ behavior: 'smooth' });
+    }
+    function renderSemua() {
+      const wadahW = document.getElementById('daftar-w'); wadahW.innerHTML = '';
+      db.warung.forEach((w, idx) => {
+        const jmlMenuW = db.menu.filter(m => m.warung === w.nama).length;
+        const pinInfo = w.linkMaps ? `<a href="${w.linkMaps}" target="_blank" style="color:#1976d2;font-size:11px;text-decoration:none;font-weight:bold;">📍 Pin Maps Ada</a>` : `<small style="color:#999;">Belum ada pin Maps</small>`;
+        wadahW.innerHTML += `<div class="item-list"><div style="flex:1;"><b>${w.ikon} ${w.nama}</b> <span class="badge-kat">${jmlMenuW} menu</span><br><small style="color:#666">${w.deskripsi}</small><br><small style="color:#888">${w.lokasi}${w.jamBuka ? ' • 🕒 ' + w.jamBuka : ''}</small> • ${pinInfo}</div><div style="flex-shrink:0;"><button class="btn-menu" onclick="kelolaMenuWarung('${w.nama.replace(/'/g, "\\'")}')">Menu</button><button class="btn-edit" onclick="editWarung(${idx})">Edit</button><button class="btn-del" onclick="hapusWarung(${idx})">Hapus</button></div></div>`;
+      });
+      const filter = document.getElementById('filter-warung').value, keyword = document.getElementById('cari-menu').value.toLowerCase().trim(), wadahM = document.getElementById('daftar-m');
+      wadahM.innerHTML = '';
+      db.menu.forEach((m, idx) => {
+        if (filter !== 'SEMUA' && m.warung !== filter) return;
+        const fKat = document.getElementById('filter-kategori').value;
+        if (fKat !== 'SEMUA' && (m.kategori || 'Makanan') !== fKat) return;
+        if (keyword && !m.nama.toLowerCase().includes(keyword)) return;
+        const kat = m.kategori || 'Makanan', modal = m.modal || m.harga, cuan = m.harga - modal;
+        const visual = m.foto ? `<img src="/${m.foto}" onerror="this.parentElement.innerText='${m.ikon}'">` : m.ikon;
+        wadahM.innerHTML += `<div class="item-list"><div class="thumb">${visual}</div><div style="flex:1;"><b>${m.nama}</b> <select onchange="ubahKategoriCepat(${idx}, this.value)" style="width:auto;padding:2px 6px;font-size:11px;margin:0;border-radius:5px;background:#e3f2fd;color:#1565c0;font-weight:bold;border:1px solid #90caf9;">
+                ${getKategoriWarung(m.warung).map(k => `<option value="${k}" ${kat===k?'selected':''}>${k}</option>`).join('')}
+              </select><br><small style="color:#888">${m.warung}</small>${m.deskripsi?`<br><small style="color:#555;font-style:italic;">${m.deskripsi}</small>`:""}<br><small>Modal: Rp ${modal.toLocaleString('id-ID')} • <b>Jual: Rp ${m.harga.toLocaleString('id-ID')}</b></small> <span class="badge-cuan">+Rp ${cuan.toLocaleString('id-ID')}</span></div><div style="flex-shrink:0;"><button class="btn-edit" onclick="editMenu(${idx})">Edit</button><button class="btn-del" onclick="hapusMenu(${idx})">Hapus</button></div></div>`;
+      });
+    }
+    function simpanWarung() {
+      const editIdx = parseInt(document.getElementById('w-edit-idx').value, 10), nama = document.getElementById('w-nama').value.trim(), deskripsi = document.getElementById('w-desk').value.trim(), lokasi = document.getElementById('w-lok').value.trim(), ikon = document.getElementById('w-ikon').value.trim() || '🍽️', linkMaps = document.getElementById('w-maps').value.trim(), jamBuka = document.getElementById('w-jam').value.trim();
+      if (!nama) return alert('Isi nama warung!');
+      const dataW = { nama, deskripsi, lokasi, ikon, linkMaps, jamBuka };
+      if (editIdx >= 0) {
+        const namaLama = db.warung[editIdx].nama; db.warung[editIdx] = dataW;
+        if (namaLama !== nama) db.menu.forEach(m => { if (m.warung === namaLama) m.warung = nama; });
+      } else db.warung.push(dataW);
+      resetFormWarung(); simpanKeServer(); alert('✅ Data warung tersimpan!');
+    }
+    function editWarung(idx) {
+      const w = db.warung[idx];
+      document.getElementById('w-edit-idx').value = idx; document.getElementById('judul-form-w').innerText = '✏️ Edit Warung: ' + w.nama; document.getElementById('btn-batal-w').style.display = 'block';
+      document.getElementById('w-ikon').value = w.ikon || '🍽️'; document.getElementById('w-nama').value = w.nama; document.getElementById('w-desk').value = w.deskripsi || ''; document.getElementById('w-lok').value = w.lokasi || ''; document.getElementById('w-maps').value = w.linkMaps || ''; document.getElementById('w-jam').value = w.jamBuka || '';
+      document.getElementById('m-warung').value = w.nama; document.getElementById('filter-warung').value = w.nama; onGantiFilterWarung();
+      document.getElementById('form-warung-box').scrollIntoView({ behavior: 'smooth' });
+    }
+    function resetFormWarung() {
+      document.getElementById('w-edit-idx').value = '-1'; document.getElementById('judul-form-w').innerText = '🏪 Tambah Warung Baru'; document.getElementById('btn-batal-w').style.display = 'none';
+      document.getElementById('w-ikon').value = '🍽️'; document.getElementById('w-nama').value = ''; document.getElementById('w-desk').value = ''; document.getElementById('w-lok').value = 'Wedomartani, Sleman'; document.getElementById('w-maps').value = ''; if(document.getElementById('w-jam')) document.getElementById('w-jam').value = '';
+    }
+    function hapusWarung(idx) {
+      const target = db.warung[idx]; if (!confirm(`Hapus warung "${target.nama}" beserta semua menunya?`)) return;
+      db.menu = db.menu.filter(m => m.warung !== target.nama); db.warung.splice(idx, 1); simpanKeServer();
+    }
+    function simpanMenu() {
+      const editIdx = parseInt(document.getElementById('m-edit-idx').value, 10), warung = document.getElementById('m-warung').value, kategori = document.getElementById('m-kategori').value, nama = document.getElementById('m-nama').value.trim(), harga = parseInt(document.getElementById('m-harga').value, 10), modal = parseInt(document.getElementById('m-modal').value, 10) || harga, ikon = document.getElementById('m-ikon').value.trim() || '🍛', foto = document.getElementById('m-foto').value.trim();
+      if (!nama || !harga) return alert('Lengkapi nama menu dan harga jual!');
+      const itemBaru = { nama, harga, modal, warung, kategori, ikon }; if (foto) itemBaru.foto = foto;
+      if (editIdx >= 0) db.menu[editIdx] = itemBaru; else db.menu.push(itemBaru);
+      resetFormMenu(); simpanKeServer(); alert('✅ Menu tersimpan!');
+    }
+    function editMenu(idx) {
+      const m = db.menu[idx];
+      document.getElementById('m-edit-idx').value = idx; document.getElementById('judul-form-m').innerText = '✏️ Edit Menu: ' + m.nama; document.getElementById('btn-batal-m').style.display = 'block';
+      document.getElementById('m-warung').value = m.warung; isiDropdownKategoriForm(); document.getElementById('m-kategori').value = m.kategori || 'Makanan'; document.getElementById('m-nama').value = m.nama; document.getElementById('m-modal').value = m.modal || m.harga; document.getElementById('m-harga').value = m.harga; document.getElementById('m-ikon').value = m.ikon || '🍛'; document.getElementById('m-foto').value = m.foto || '';
+      if (m.foto) { document.getElementById('preview-foto-img').src = '/' + m.foto; document.getElementById('preview-foto-box').style.display = 'block'; } else document.getElementById('preview-foto-box').style.display = 'none';
+      hitungPreviewCuan(); document.getElementById('form-menu-box').scrollIntoView({ behavior: 'smooth' });
+    }
+    function resetFormMenu() {
+      document.getElementById('m-edit-idx').value = '-1'; document.getElementById('judul-form-m').innerText = '🍲 Tambah Menu Baru'; document.getElementById('btn-batal-m').style.display = 'none';
+      document.getElementById('m-nama').value = ''; document.getElementById('m-modal').value = ''; document.getElementById('m-harga').value = ''; document.getElementById('m-ikon').value = '🍛'; document.getElementById('m-foto').value = ''; document.getElementById('m-file-foto').value = ''; document.getElementById('preview-foto-box').style.display = 'none'; hitungPreviewCuan();
+    }
+    
+    async function ubahKategoriCepat(idx, katBaru) {
+      db.menu[idx].kategori = katBaru;
+      await fetch('/api/katalog/simpan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(db) });
+      renderSemua();
+    }
+
+    function hapusMenu(idx) { if (!confirm('Hapus menu ini?')) return; db.menu.splice(idx, 1); simpanKeServer(); }
+    muatData();
+  </script>
+
+<script id="script-batch-ocr">
+let hasilBatchOCR = [];
+
+function ekstrakDataOCR(teks) {
+  const raw = teks || '';
+  const bersih = raw.replace(/[Oo]/g, '0').replace(/\s+/g, ' ');
+  const m = bersih.match(/(-7\.\d{4,8})\s*[,;\s]+\s*(110\.\d{4,8})/);
+  const coord = m ? { lat: m[1], lng: m[2] } : null;
+
+  let namaWarung = '';
+  const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+  const idxRating = lines.findIndex(l =>
+    /^[1-5][,.]\d\s/.test(l) ||
+    /★|☆|\(\d+\)|\d+\s*mnt|ulasan/i.test(l) ||
+    /^(Rumah Makan|Warung|Toko|Kedai|Restoran|Kafe|Cafe|Bakso|Mie Ayam|Angkringan|Penyetan|Martabak)/i.test(l)
+  );
+
+  if (idxRating > 0) {
+    let kandidat = [];
+    for (let j = idxRating - 1; j >= Math.max(0, idxRating - 3); j--) {
+      const baris = lines[j].replace(/[^a-zA-Z0-9\s&'.,()-]/g, '').trim();
+      if (!baris || baris.length < 2) break;
+      if (/(-7\.|110\.|baru dilihat|rute|mulai|telepon|bagikan|tutup|buka)/i.test(baris)) break;
+      kandidat.unshift(baris);
+    }
+    namaWarung = kandidat.join(' ').trim();
+  }
+
+  return { coord, nama: namaWarung };
+}
+
+async function prosesBatchOCR(files) {
+  if (!files || !files.length) return;
+  if (typeof Tesseract === 'undefined') {
+    alert('Mesin OCR belum siap, silakan refresh halaman admin.');
+    return;
+  }
+  const st = document.getElementById('ocr-status');
+  const wadah = document.getElementById('ocr-hasil-list');
+  const btnSimpan = document.getElementById('btn-simpan-batch-ocr');
+  hasilBatchOCR = [];
+  wadah.innerHTML = '';
+  btnSimpan.style.display = 'none';
+
+  let fotoKe = 0;
+  st.innerHTML = '⏳ Menyiapkan mesin OCR: <b>0%</b>';
+  try {
+    const worker = await Tesseract.createWorker('eng', 1, {
+      workerPath: '/tesseract/worker.min.js',
+      corePath: '/tesseract',
+      langPath: '/tesseract',
+      logger: m => {
+        const pct = Math.round((m.progress || 0) * 100);
+        if (fotoKe === 0) {
+          st.innerHTML = '⏳ Menyiapkan mesin OCR: <b>' + pct + '%</b> (' + (m.status || 'memuat') + ')';
+        } else {
+          st.innerHTML = '🔍 Foto <b>' + fotoKe + '/' + files.length + '</b> — Proses OCR: <b>' + pct + '%</b>';
+        }
+      }
+    });
+
+    for (let i = 0; i < files.length; i++) {
+      fotoKe = i + 1;
+      const file = files[i];
+      st.innerHTML = '🔍 Foto <b>' + fotoKe + '/' + files.length + '</b> — Memulai: <b>0%</b>';
+      const imgUrl = URL.createObjectURL(file);
+      try {
+        const ret = await worker.recognize(imgUrl);
+        const hasilScan = ekstrakDataOCR(ret.data.text);
+        const coord = hasilScan.coord;
+        hasilBatchOCR.push({
+          nama: hasilScan.nama || '',
+          lat: coord ? coord.lat : '',
+          lng: coord ? coord.lng : '',
+          imgUrl,
+          ok: !!coord
+        });
+      } catch (e) {
+        hasilBatchOCR.push({ nama: hasilScan.nama || '', lat: '', lng: '', imgUrl, ok: false });
+      }
+      renderHasilBatchOCR();
+    }
+
+    await worker.terminate();
+    const suksesCount = hasilBatchOCR.filter(x => x.ok).length;
+    st.innerHTML = '✅ Selesai <b>100%</b>! Terbaca <b>' + suksesCount + '</b> dari <b>' + files.length + '</b> foto. Isi nama warungnya lalu klik Simpan.';
+    if (hasilBatchOCR.length > 0) btnSimpan.style.display = 'block';
+  } catch (err) {
+    st.innerHTML = '❌ Gagal memuat OCR: ' + err.message;
+  }
+  document.getElementById('ocr-ss-files').value = '';
+}
+
+function renderHasilBatchOCR() {
+  const wadah = document.getElementById('ocr-hasil-list');
+  wadah.innerHTML = hasilBatchOCR.map((item, idx) => `
+    <div style="display:flex;gap:8px;align-items:center;background:#fff;padding:8px;border-radius:8px;border:1px solid ${item.ok ? '#c5e1a5' : '#ffcdd2'};margin-bottom:6px;">
+      <img src="${item.imgUrl}" onclick="window.open('${item.imgUrl}')" style="width:46px;height:46px;object-fit:cover;border-radius:6px;flex-shrink:0;cursor:pointer;">
+      <div style="flex:1;min-width:0;">
+        <input type="text" placeholder="Ketik Nama Warung #${idx + 1}..." value="${item.nama}" oninput="hasilBatchOCR[${idx}].nama=this.value" style="margin:0 0 4px 0;padding:6px 8px;font-size:12px;">
+        <input type="text" placeholder="Koordinat (-7.7..., 110.4...)" value="${item.lat && item.lng ? item.lat + ', ' + item.lng : ''}" oninput="updateCoordManualOCR(${idx}, this.value)" style="margin:0;padding:5px 8px;font-size:11px;background:${item.ok ? '#f9fbe7' : '#ffebee'};">
+      </div>
+      <button type="button" onclick="hasilBatchOCR.splice(${idx},1);renderHasilBatchOCR();" style="background:#ffebee;color:#c62828;border:none;padding:6px 8px;border-radius:6px;font-weight:bold;cursor:pointer;">✖</button>
+    </div>
+  `).join('');
+}
+
+function updateCoordManualOCR(idx, val) {
+  const m = val.trim().match(/^(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)$/);
+  if (m) {
+    hasilBatchOCR[idx].lat = m[1];
+    hasilBatchOCR[idx].lng = m[2];
+    hasilBatchOCR[idx].ok = true;
+  } else {
+    hasilBatchOCR[idx].ok = false;
+  }
+}
+
+async function simpanSemuaBatchOCR() {
+  const valid = hasilBatchOCR.filter(x => x.nama.trim() && x.lat && x.lng);
+  if (!valid.length) return alert('Isi minimal 1 Nama Warung dengan koordinat yang valid!');
+  const btn = document.getElementById('btn-simpan-batch-ocr');
+  btn.disabled = true;
+  btn.innerText = '⏳ Menyimpan ' + valid.length + ' pin...';
+
+  let berhasil = 0;
+  for (const item of valid) {
+    try {
+      const res = await fetch('/api/tambah-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nama: item.nama.trim(), urlMaps: item.lat + ', ' + item.lng })
+      });
+      const d = await res.json();
+      if (d.ok) berhasil++;
+    } catch (e) {}
+  }
+
+  btn.disabled = false;
+  btn.innerText = '💾 Simpan Semua Pin Hasil Scan';
+  alert('✅ Berhasil menyimpan ' + berhasil + ' dari ' + valid.length + ' pin merah baru!');
+  hasilBatchOCR = [];
+  document.getElementById('ocr-hasil-list').innerHTML = '';
+  btn.style.display = 'none';
+  if (typeof muatDaftarPin === 'function') muatDaftarPin();
+}
+</script>
+
+<script>
+let statusSibukAdmin = false;
+async function muatStatusSaklarAdmin() {
+  try {
+    const r = await fetch('/api/status-kurir?t=' + Date.now());
+    const d = await r.json();
+    if (d && d.ok) renderUiSaklarAdmin(!!d.sibuk);
+  } catch (e) {}
+}
+function renderUiSaklarAdmin(sibuk) {
+  statusSibukAdmin = sibuk;
+  const box = document.getElementById('box-saklar-kurir');
+  const teks = document.getElementById('teks-status-saklar');
+  const btn = document.getElementById('btn-toggle-saklar');
+  if (!box) return;
+  if (sibuk) {
+    box.style.borderLeftColor = '#e53935';
+    teks.style.color = '#c62828';
+    teks.textContent = '🔴 SIBUK (Order Dikunci)';
+    btn.style.background = '#25D366';
+    btn.textContent = '🟢 Buka Ready';
+  } else {
+    box.style.borderLeftColor = '#25D366';
+    teks.style.color = '#1b5e20';
+    teks.textContent = '🟢 READY (Terima Order)';
+    btn.style.background = '#e53935';
+    btn.textContent = '🔴 Set Sibuk';
+  }
+}
+async function toggleSaklarKurirAdmin() {
+  const btn = document.getElementById('btn-toggle-saklar');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+  try {
+    const r = await fetch('/api/status-kurir?t=' + Date.now(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sibuk: !statusSibukAdmin })
+    });
+    const d = await r.json();
+    if (d && d.ok) renderUiSaklarAdmin(!!d.sibuk);
+  } catch (e) {
+    alert('Error: ' + e.message);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+document.addEventListener('DOMContentLoaded', muatStatusSaklarAdmin);
+</script>
+
+<div id="box-blacklist-wa" style="max-width:600px;margin:18px auto 30px auto;background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:5px solid #d32f2f;font-family:sans-serif;">
+  <h3 style="margin:0 0 6px 0;color:#b71c1c;font-size:16px;">🚫 Kelola Blacklist Nomor WA</h3>
+  <p style="margin:0 0 12px 0;font-size:12.5px;color:#555;">Nomor yang diblokir tidak akan bisa meminta OTP maupun mengirim pesanan.</p>
+  <div style="display:flex;gap:8px;margin-bottom:12px;">
+    <input type="tel" id="input-blacklist-wa" placeholder="Contoh: 08123456789" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:14px;">
+    <button type="button" onclick="kelolaBlacklistAdmin('tambah')" style="background:#d32f2f;color:#fff;border:none;padding:0 16px;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;">Blokir</button>
+  </div>
+  <div id="daftar-blacklist-wa" style="font-size:13px;color:#444;">Memuat daftar blokir...</div>
+</div>
+
+<script>
+async function muatDaftarBlacklist() {
+  const wadah = document.getElementById("daftar-blacklist-wa");
+  if (!wadah) return;
+  try {
+    const r = await fetch("/api/admin/blacklist?t=" + Date.now());
+    const d = await r.json();
+    if (!d.ok || !Array.isArray(d.list) || d.list.length === 0) {
+      wadah.innerHTML = "<i style='color:#888;'>Belum ada nomor WA yang diblokir.</i>";
+      return;
+    }
+    wadah.innerHTML = d.list.map(no => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fff5f5;border:1px solid #ffcdd2;border-radius:8px;margin-bottom:6px;">
+        <strong style="color:#c62828;">📱 ${no}</strong>
+        <button type="button" onclick="kelolaBlacklistAdmin('hapus', '${no}')" style="background:#2e7d32;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer;">Buka Blokir</button>
+      </div>
+    `).join("");
+  } catch (e) {
+    wadah.innerHTML = "<span style='color:#d32f2f;'>Gagal memuat daftar blokir.</span>";
+  }
+}
+
+async function kelolaBlacklistAdmin(action, targetPhone) {
+  const input = document.getElementById("input-blacklist-wa");
+  const phone = targetPhone || (input ? input.value.trim() : "");
+  if (!phone) return alert("Masukkan nomor WA terlebih dahulu!");
+  if (action === "hapus" && !confirm("Yakin buka blokir nomor " + phone + "?")) return;
+
+  try {
+    const r = await fetch("/api/admin/blacklist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-pin": PIN_SERVER_BL },
+      body: JSON.stringify({ phone, action })
+    });
+    const d = await r.json();
+    if (d.ok) {
+      if (input && action === "tambah") input.value = "";
+      muatDaftarBlacklist();
+    } else {
+      alert("⚠️ " + (d.pesan || "Gagal memproses blacklist."));
+    }
+  } catch (e) {
+    alert("⚠️ Koneksi ke server gagal.");
+  }
+}
+document.addEventListener("DOMContentLoaded", muatDaftarBlacklist);
+</script>
+
+</body>
+</html>
