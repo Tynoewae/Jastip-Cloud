@@ -62,7 +62,7 @@
       }
 
       return new Response(JSON.stringify({
-        status: hasil.status === "success" ? "success" : "error",
+        status: hasil.status === "success" ? "sukses" : "error",
         kodeOrder: hasil.kodeOrder || "",
         pesan: hasil.status === "success" ? `Pesanan ${hasil.kodeOrder} berhasil dicatat!` : (hasil.message || "Gagal memproses")
       }), {
@@ -1795,7 +1795,7 @@ window.pastikanWaTerverifikasi = async function(rawWa) {
     if(!items.length){box.style.display="block";box.innerHTML="<div style='font-size:12px;color:#888;padding:10px;text-align:center;'>Produk tidak ditemukan.</div>";return;}
     box.innerHTML=items.map(item=>{
       const idx=item._idx;
-      const src=item.foto?(item.foto.startsWith("/")?item.foto:"/"+item.foto):"";
+      const src=item.foto?(item.foto.startsWith("/")?item.foto.slice(1):item.foto):"";
       const namaEsc=(item.nama||"").replace(/"/g,"&quot;").replace(/'/g,"\x27");
       const deskEsc=(item.deskripsi||"").replace(/"/g,"&quot;").replace(/'/g,"\x27");
       const imgBlock=src
