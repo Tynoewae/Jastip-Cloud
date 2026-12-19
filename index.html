@@ -22,8 +22,21 @@
       });
     }
 
-    // 3. Bypass OTP saat mode Cloud 24 Jam
+    // 3. Hybrid OTP: Wajib OTP jika Bot Termux nyala, Bypass jika Termux mati
     if (url.includes("/api/request-otp") || url.includes("/api/verify-otp")) {
+      try {
+        const resT = await origFetch("https://raw.githubusercontent.com/Tynoewae/Jastip/main/url.json?t=" + Date.now());
+        if (resT.ok) {
+          const dataT = await resT.json();
+          if (dataT.url) {
+            const cekServer = await origFetch(dataT.url + "/api/status-kurir", { signal: AbortSignal.timeout(3500) });
+            if (cekServer.ok) {
+              const targetApi = url.includes("/api/request-otp") ? "/api/request-otp" : "/api/verify-otp";
+              return origFetch(dataT.url + targetApi, init);
+            }
+          }
+        }
+      } catch (e) {}
       return new Response(JSON.stringify({ status: "success", ok: true, pesan: "Terverifikasi otomatis (Mode Cloud 24 Jam)" }), {
         status: 200, headers: { "Content-Type": "application/json" }
       });
