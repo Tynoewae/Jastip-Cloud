@@ -1990,7 +1990,7 @@ setInterval(function() {
 
   // Cek langsung saat halaman dibuka/di-refresh, lalu ulangi tiap 10 detik
   cekServerUtamaHidup();
-  setInterval(cekServerUtamaHidup, 10000);
+  // Auto-interval dimatikan agar tidak memotong ketikan form
 })();
 </script>
 
